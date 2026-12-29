@@ -11117,6 +11117,23 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
     var out = [];
     var z = r.gz[1], g = r.gz[0];
     var palace = res.pillars[2][1];
+    var s1 = res.s1 || [];
+
+    /* 特殊情况（特殊 1）先决条件：命局日主 / 配偶星无根 → 流年先要「立得住」，先讲清楚 */
+    if (s1.indexOf('我') >= 0) {
+      if (r.supDm || r.dySupDm) {
+        out.push('<b>先决条件 ✔ 日主立得住</b>：' + (r.supDm ? (r.supDmReasons || []).join('、') : '大运帮身（' + r.dy + '）') + ' —— 本盘属特殊 1「日主无根」，今年先补上了根，才轮得到谈应期');
+      } else {
+        out.push('<b>先决条件 ✘ 日主没立住</b>：本盘属特殊 1「日主无根」，今年没补上根 —— 条件不满足，只能往后排');
+      }
+    }
+    if (s1.indexOf('星') >= 0) {
+      if (r.supSt || r.dySupSt) {
+        out.push('<b>先决条件 ✔ 配偶星立得住</b>：' + (r.supSt ? (r.supStReasons || []).join('、') : '大运帮身（' + r.dy + '）') + ' —— 本盘属特殊 1「星无根」，今年先补上了根，才轮得到谈应期');
+      } else {
+        out.push('<b>先决条件 ✘ 配偶星没立住</b>：本盘属特殊 1「星无根」，今年没补上根 —— 条件不满足，只能往后排');
+      }
+    }
 
     if (res.starEl === res.yin) {
       if (r.both) out.push('<b>星印同现</b>：流年见' + res.yin + ' —— 本盘印与配偶星同气（都属' + res.yin + '），见' + res.yin + '就是星、印一起到');
@@ -11138,15 +11155,8 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
     if (r.yinTou) out.push('<b>印透干</b>：流年天干 ' + g + ' 即印（' + res.yin + '）');
     if (r.starTou) out.push('<b>星透干</b>：流年天干 ' + g + ' 即配偶星（' + res.starEl + '）');
 
-    if (r.rootDm) out.push('<b>日主得根</b>：' + z + ' 为日主 ' + res.dm + ' 之根');
-    if (r.rootSt) out.push('<b>配偶星得根</b>：' + z + ' 为 ' + res.star + ' 之根');
-
-    if (res.s1.indexOf('我') >= 0 && (r.supDm || r.dySupDm)) {
-      out.push('<b>日主立得住</b>：' + (r.supDm ? (r.supDmReasons || []).join('、') : '大运帮身（' + r.dy + '）') + ' → 特殊 1「日主无根」此年通关');
-    }
-    if (res.s1.indexOf('星') >= 0 && (r.supSt || r.dySupSt)) {
-      out.push('<b>配偶星立得住</b>：' + (r.supSt ? (r.supStReasons || []).join('、') : '大运帮身（' + r.dy + '）') + ' → 特殊 1「星无根」此年通关');
-    }
+    if (r.rootDm && s1.indexOf('我') < 0) out.push('<b>日主得根</b>：' + z + ' 为日主 ' + res.dm + ' 之根');
+    if (r.rootSt && s1.indexOf('星') < 0) out.push('<b>配偶星得根</b>：' + z + ' 为 ' + res.star + ' 之根');
     if (res.s2 && r.starSeen) out.push('<b>特殊 2（星只藏干）</b>：本年见 ' + res.starEl + '，合「见星」条件');
     if (r.dyStar || r.dyYin) out.push('<b>大运同气</b>：大运 ' + r.dy + ' ' + (r.dyStar ? '见配偶星' : '') + (r.dyStar && r.dyYin ? '、' : '') + (r.dyYin ? '见印' : ''));
 
@@ -11213,7 +11223,6 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
       '<div class="cc-k">' + (expired ? '20–35 岁适婚窗口已过 · 窗口内候选（验证用）' : '你的结婚应期 · 结论') + '</div>' +
       '<div class="cc-line"><span class="cc-lab">重点年份</span>' + big + '</div>' +
       (sec ? '<div class="cc-line"><span class="cc-lab">备选年份</span>' + sec + '</div>' : '') +
-      '<p class="cc-why">按「婚龄先验 + 命理依据」综合排序，越靠前越优先。</p>' +
       (expired ? '<p class="hint">你的 20–35 岁适婚窗口（' + res.window.start.getFullYear() + '–' + res.window.end.getFullYear() + '）已经结束，上面是窗口内的验证候选 —— 想看 35 岁之后的阶段，可以扫页尾二维码咨询。</p>' : '') +
       (state.nextMode ? '<p class="hint">按同一套规则，从今年起往后 12 年重新筛出的前 3 个流年。</p>' : '') +
       (!state.nextMode ? '<p class="cc-more-row"><a href="#" class="cc-more" data-next="1">以上流年全部错过？请看往后。</a></p>' : '') +
