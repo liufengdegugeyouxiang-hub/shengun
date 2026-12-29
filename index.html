@@ -9632,7 +9632,11 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
       r.score = Math.round(sc * 1000) / 1000;
     });
 
-    const cand = rows.slice().sort(function (a, b) {
+    /* 排序 v3（2026-12-30）：先过硬门槛（r.ok：特殊 1 立得住 / 特殊 2 见星 / 常规星印同年或邻年），
+       再在合格年份里按「命理分 − 年龄先验」排位。
+       口径：先判能否入选，再比较排位，不能用排序分抵消未满足的条件
+       （mangpai-lab：多项叠加时逐年逐项核对，全部满足才列为合格候选）。 */
+    const cand = rows.filter(function (r) { return r.ok; }).sort(function (a, b) {
       return b.score - a.score || a.year - b.year;
     });
     const first = cand.slice(0, 3), second = cand.slice(3, 6), backup = cand.slice(6, 12);
@@ -10295,7 +10299,10 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
       perStar.push(res);
       used.push(st.char);
 
-      res.rows.forEach(function (r) { r.starUsed = st.char; });
+      res.rows.forEach(function (r) {
+        r.starUsed = st.char;
+        r.s1 = ss.s1; r.s2 = ss.s2;
+      });
 
       if (!merged) {
         merged = res;
@@ -10304,12 +10311,14 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
         res.rows.forEach(function (r) {
           var m = merged.rows.filter(function (x) { return x.year === r.year; })[0];
           if (!m) { merged.rows.push(Object.assign({}, r)); return; }
-          if (r.score > m.score) Object.assign(m, r);
+          /* 先比「是否合格」（r.ok），同为首选再比分数：不能让另一颗星的高分不合格行盖掉合格行 */
+          if ((r.ok && !m.ok) || (!!r.ok === !!m.ok && r.score > m.score)) Object.assign(m, r);
         });
       }
     }
 
-    merged.cand = merged.rows.slice().sort(function (a, b) {
+    /* 排序 v3：先过硬门槛（r.ok），再在合格年份里按分数排 */
+    merged.cand = merged.rows.filter(function (r) { return r.ok; }).sort(function (a, b) {
       return b.score - a.score || a.year - b.year;
     });
     merged.first = merged.cand.slice(0, 3);
@@ -11134,8 +11143,10 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
     if (r.triPalace) out.push('婚宫半合');
     if (r.rootDm) out.push('日主得根');
     if (r.rootSt) out.push('星得根');
-    if (ctx.s1.length && r.ok) out.push('立得住');
-    if (ctx.s2 && r.starSeen) out.push('星见');
+    var s1 = r.s1 || ctx.s1 || [];
+    var s2 = (r.s2 !== undefined ? r.s2 : ctx.s2);
+    if (s1.length && r.ok) out.push('立得住');
+    if (s2 && r.starSeen) out.push('星见');
     return out.join(' · ') || '—';
   }
 
@@ -11161,7 +11172,10 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
     var out = [];
     var z = r.gz[1], g = r.gz[0];
     var palace = res.pillars[2][1];
-    var s1 = res.s1 || [];
+    /* 合并后（双星）行可能来自另一颗候选星：以行上的 s1/s2/starUsed 为准，没有才退回 res 的 */
+    var s1 = r.s1 || res.s1 || [];
+    var s2 = (r.s2 !== undefined ? r.s2 : res.s2);
+    var starEl = (r.starUsed && BZ.GAN_WX[r.starUsed]) || res.starEl;
 
     /* 特殊情况（特殊 1）先决条件：命局日主 / 配偶星无根 → 流年先要「立得住」，先讲清楚 */
     if (s1.indexOf('我') >= 0) {
@@ -11179,12 +11193,12 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
       }
     }
 
-    if (res.starEl === res.yin) {
+    if (starEl === res.yin) {
       if (r.both) out.push('<b>星印同现</b>：流年见' + res.yin + ' —— 本盘印与配偶星同气（都属' + res.yin + '），见' + res.yin + '就是星、印一起到');
-      else if (r.starSeen) out.push('<b>星到</b>：流年见' + res.starEl + '（配偶星之气；本盘印星同气）');
+      else if (r.starSeen) out.push('<b>星到</b>：流年见' + starEl + '（配偶星之气；本盘印星同气）');
     } else {
-      if (r.both) out.push('<b>星印同现</b>：流年既见印（' + res.yin + '），又见配偶星（' + res.starEl + '）');
-      else if (r.starSeen) out.push('<b>星到</b>：流年见配偶星之气（' + res.starEl + '）');
+      if (r.both) out.push('<b>星印同现</b>：流年既见印（' + res.yin + '），又见配偶星（' + starEl + '）');
+      else if (r.starSeen) out.push('<b>星到</b>：流年见配偶星之气（' + starEl + '）');
       else if (r.yinSeen) out.push('<b>印到</b>：流年见印（' + res.yin + '）');
     }
     if (r.adj && !r.both) out.push('<b>邻年接气</b>：本年只到' + (r.starSeen ? '星' : '印') + '，靠相邻年份的' + (r.starSeen ? '印' : '星') + '接上（相邻 ' + r.nAdj + ' 个）');
@@ -11197,14 +11211,17 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
 
     if (r.five) out.push('<b>日主五合</b>：流年干 ' + g + ' 与日主 ' + res.dm + ' 天干五合 —— 合主有情，择年优先');
     if (r.yinTou) out.push('<b>印透干</b>：流年天干 ' + g + ' 即印（' + res.yin + '）');
-    if (r.starTou) out.push('<b>星透干</b>：流年天干 ' + g + ' 即配偶星（' + res.starEl + '）');
+    if (r.starTou) out.push('<b>星透干</b>：流年天干 ' + g + ' 即配偶星（' + starEl + '）');
 
     if (r.rootDm && s1.indexOf('我') < 0) out.push('<b>日主得根</b>：' + z + ' 为日主 ' + res.dm + ' 之根');
-    if (r.rootSt && s1.indexOf('星') < 0) out.push('<b>配偶星得根</b>：' + z + ' 为 ' + res.star + ' 之根');
-    if (res.s2 && r.starSeen) out.push('<b>特殊 2（星只藏干）</b>：本年见 ' + res.starEl + '，合「见星」条件');
+    if (r.rootSt && s1.indexOf('星') < 0) out.push('<b>配偶星得根</b>：' + z + ' 为 ' + (r.starUsed || res.star) + ' 之根');
+    if (s2 && r.starSeen) out.push('<b>特殊 2（星只藏干）</b>：本年见 ' + starEl + '，合「见星」条件');
     if (r.dyStar || r.dyYin) out.push('<b>大运同气</b>：大运 ' + r.dy + ' ' + (r.dyStar ? '见配偶星' : '') + (r.dyStar && r.dyYin ? '、' : '') + (r.dyYin ? '见印' : ''));
+    if (res.starsUsed && res.starsUsed.length > 1 && r.starUsed && r.starUsed !== res.star) {
+      out.push('<b>取星</b>：本年按次选配偶星 ' + r.starUsed + ' 计（与首选 ' + res.star + ' 分别筛年、合并排序）');
+    }
 
-    if (!out.length) out.push(r.ok ? ('<b>入选</b>：' + ((r.why || []).join('、') || '合星印条件')) : '<b>综合入选</b>：本年星印未全合，靠婚龄先验与其它依据排到这里');
+    if (!out.length) out.push('<b>入选</b>：' + ((r.why || []).join('、') || '满足入选条件'));
     return out;
   }
 
