@@ -480,6 +480,14 @@ body.is-result .hero #btn-demo { display: none; }
 .fb-star { font-size: 30px; line-height: 1; background: none; border: 0; color: #d8cdbd; cursor: pointer; padding: 0 2px; }
 .fb-star.on { color: #c9952b; }
 
+/* 页面底部：大家怎么说（公开评价） */
+.reviews { max-width: 640px; margin: 26px auto 0; padding: 0 16px; }
+.reviews h3 { font-family: "Songti SC", serif; font-size: 17px; letter-spacing: 2px; margin: 0 0 10px; color: var(--ink); }
+.rv { display: flex; align-items: baseline; gap: 8px; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 13.5px; line-height: 1.6; }
+.rv-stars { color: #c9952b; letter-spacing: 1px; flex: none; }
+.rv-msg { flex: 1; color: var(--ink); word-break: break-word; }
+.rv-date { color: var(--muted); font-size: 12px; flex: none; }
+
 </style>
 </head>
 <body>
@@ -610,8 +618,13 @@ body.is-result .hero #btn-demo { display: none; }
     <details><summary>不知道出生时辰怎么办？</summary><p>填表时把「不知道出生时辰」勾上，会按 12 个时辰各排一版对照，看哪一版的配偶星与应期更贴近你的实际情况。</p></details>
     <details><summary>为什么给出好几个年份，不是某一年？</summary><p>应期本是一组候选：同一八字的人不会都在同一年结婚。页面按「匹配分」从高到低给出重点年份 3 年、备选年份 3 年，越靠前依据越足；不按年份过滤（往年、未来的候选都在），也可以拿爸妈或已婚朋友的八字来验证。</p></details>
     <details><summary>「匹配分」是概率吗？</summary><p>不是。它是「婚龄先验 + 命理依据」的综合分，只用于同一张盘内部排序，不代表「百分之多少会结婚」。</p></details>
-    <details><summary>我的出生信息会被保存吗？</summary><p>不会。排盘与分析全部在你的浏览器本地完成，不上传、不保存，也没有后台数据库。</p></details>
+    <details><summary>我的出生信息会被保存吗？</summary><p>排盘与分析全部在你的浏览器本地完成，平时不上传、不保存。只有你<b>主动点「提交反馈 / 提交评价」</b>时，才会把对应的内容（八字 + 实际年份，或星级 + 文字）发到服务器；反馈不公开，评价匿名展示。</p></details>
     <details><summary>本页免费吗？</summary><p>免费。页尾的二维码只是可选的一对一咨询 / 小红书入口，不扫码也能看完整结果。</p></details>
+  </section>
+
+  <section class="reviews" id="reviewsSec">
+    <h3>大家怎么说</h3>
+    <div id="reviewsList"><p class="hint">评价加载中…</p></div>
   </section>
 
   <div class="footnote" style="text-align:center;margin-top:26px">
@@ -10318,6 +10331,7 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
   function pad(n) { return (n < 10 ? '0' : '') + n; }
 
   var _toastTimer = null;
+  var API_BASE = 'https://api.shengun.net';
   function toast(msg) {
     var el = document.getElementById('toast');
     if (!el) { el = document.createElement('div'); el.id = 'toast'; document.body.appendChild(el); }
@@ -10445,6 +10459,7 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
       var st = e.target.closest('.fb-star');
       if (st) { state.fbStar = +st.dataset.star; paintStars(); return; }
       if (e.target.closest('#fbCopy')) fbCopy();
+      if (e.target.closest('#fbSend')) fbSend();
     });
     $('#btn-demo').addEventListener('click', fillDemo);
     /* 结果页：排盘 tab 切换 / 专业细盘点大运流年 / 保存排盘图片 */
@@ -10474,6 +10489,7 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
         rerenderPro();
       }
     });
+    loadReviews();
   }
 
   /* 重渲染结果页（保持「查看完整排盘」展开 & 停在专业细盘） */
@@ -11335,16 +11351,18 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
         '<p class="fb-line">页面给的：重点年份 ' + fy + (sy ? '；备选年份 ' + sy : '') + '</p>' +
         '<p class="fb-line">实际结婚年份：<input id="fbYear" class="fb-in" type="number" inputmode="numeric" placeholder="如 2014"></p>' +
         '<p class="fb-line">备注（选填）：<input id="fbNote" class="fb-in" type="text" placeholder="如：2014 年办酒；或没在这几年"></p>' +
-        '<div class="btn-row"><button class="btn small" id="fbCopy" type="button">复制反馈内容</button></div>' +
-        '<p class="hint">复制后发给神棍（微信 / 小红书私信都可以）。你的一条反馈，能让算法更准一点。</p>';
+        '<div class="btn-row"><button class="btn small" id="fbSend" type="button">提交</button></div>' +
+        '<p class="hint">提交后神棍能看到你的八字和年份（用于校正算法，<b>不公开</b>）。</p>' +
+        '<div class="btn-row"><button class="btn ghost small" id="fbCopy" type="button">或复制内容私信神棍</button></div>';
     } else {
       h += '<div class="modal-title">给网站打个分</div>' +
         '<div class="fb-stars" id="fbStars">' +
         [1, 2, 3, 4, 5].map(function (i) { return '<button type="button" class="fb-star" data-star="' + i + '">★</button>'; }).join('') +
         '</div>' +
         '<p class="fb-line">想说的话（选填）：<input id="fbMsg" class="fb-in" type="text" placeholder="哪里好用 / 哪里不准 / 想加什么"></p>' +
-        '<div class="btn-row"><button class="btn small" id="fbCopy" type="button">复制评价内容</button></div>' +
-        '<p class="hint">复制后发给神棍（微信 / 小红书私信都可以）。</p>';
+        '<div class="btn-row"><button class="btn small" id="fbSend" type="button">提交评价</button></div>' +
+        '<p class="hint">提交后会显示在页面底部「大家怎么说」（<b>匿名</b>，只显示星级和文字）。</p>' +
+        '<div class="btn-row"><button class="btn ghost small" id="fbCopy" type="button">或复制评价私信神棍</button></div>';
     }
     h += '<p class="hint"><a class="cc-more" href="https://xhslink.com/o/4X4fCGmyisI" target="_blank" rel="noopener">去小红书找神棍 →</a></p>';
     $('#fbBody').innerHTML = h;
@@ -11403,6 +11421,61 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
     } else {
       fallbackCopy(t);
     }
+  }
+
+  /* 直接提交：/api/feedback 或 /api/review（Cloudflare Worker） */
+  function fbSend() {
+    var res = state.res, ch = state.chart;
+    if (!res || !ch) return;
+    var v = state.view || { first: res.first, second: res.second };
+    var isFb = state.fbKind === 'year';
+    var payload;
+    if (isFb) {
+      var ay = parseInt(($('#fbYear') ? $('#fbYear').value : '').trim(), 10);
+      if (!(ay >= 1900 && ay <= 2100)) { toast('请先填写实际结婚年份（如 2014）'); return; }
+      payload = {
+        pillars: ch.pillars.join(' '), year: ch.birthYear, sex: ch.sex,
+        predicted: v.first.concat(v.second).map(function (r) { return r.year; }),
+        actual: ay, note: ($('#fbNote') ? $('#fbNote').value : '').trim()
+      };
+    } else {
+      payload = { star: state.fbStar || 5, msg: ($('#fbMsg') ? $('#fbMsg').value : '').trim() };
+    }
+    var btn = $('#fbSend');
+    if (btn) { btn.disabled = true; btn.textContent = '提交中…'; }
+    fetch(API_BASE + (isFb ? '/api/feedback' : '/api/review'), {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload)
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j && j.ok, j: j }; }); })
+      .then(function (x) {
+        if (!x.ok) throw new Error((x.j && x.j.error) || 'fail');
+        toast(isFb ? '收到！谢谢你的反馈，会用来校正算法' : '谢谢你的评价！');
+        if (!isFb) { setTimeout(loadReviews, 1200); }
+        closeFb();
+      })
+      .catch(function () {
+        if (btn) { btn.disabled = false; btn.textContent = isFb ? '提交' : '提交评价'; }
+        toast('提交失败，可以点下面「复制…」发给神棍');
+      });
+  }
+
+  /* 页面底部「大家怎么说」：读最近 60 条公开评价 */
+  function loadReviews() {
+    var box = $('#reviewsList'); if (!box) return;
+    fetch(API_BASE + '/api/reviews', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        var list = (j && j.reviews) || [];
+        if (!list.length) { box.innerHTML = '<p class="hint">还没有评价 —— 排完盘后来给个分吧～</p>'; return; }
+        box.innerHTML = list.map(function (rv) {
+          var st = Math.max(1, Math.min(5, rv.star | 0));
+          var stars = '★★★★★'.slice(0, st) + '☆☆☆☆☆'.slice(0, 5 - st);
+          var d = (rv.ts || '').slice(0, 10);
+          return '<div class="rv"><span class="rv-stars">' + stars + '</span>' +
+            (rv.msg ? '<span class="rv-msg">' + esc(rv.msg) + '</span>' : '') +
+            '<span class="rv-date">' + d + '</span></div>';
+        }).join('');
+      })
+      .catch(function () { box.innerHTML = '<p class="hint">评价暂时加载不出来…</p>'; });
   }
 
   function closeShareModal() {
