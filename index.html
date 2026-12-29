@@ -460,6 +460,14 @@ body.is-result .hero #btn-demo { display: none; }
 .cc-next { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
 .cc-next-k { font-size: 13px; color: var(--ink-2); margin-bottom: 2px; }
 
+/* 去掉干支后：年份字号恢复 */
+.cc-yr { font-size: clamp(22px, 7.2vw, 30px); }
+.cc-yr.sm { font-size: clamp(20px, 6.5vw, 26px); }
+
+/* 「以上流年全部错过？请看往后。」链接 */
+.cc-more-row { margin: 8px 0 0; }
+.cc-more { font-size: 14px; color: var(--accent-2); text-decoration: none; border-bottom: 1px solid rgba(165,52,42,.3); }
+
 </style>
 </head>
 <body>
@@ -510,7 +518,7 @@ body.is-result .hero #btn-demo { display: none; }
         <div class="field">
           <label class="lab">出生日期</label>
           <div class="row">
-            <button type="button" class="year-btn" id="yearBtn">年（点选）</button>
+            <button type="button" class="year-btn done" id="yearBtn">1990 年</button>
             <select id="in-month" aria-label="月"></select>
             <select id="in-day" aria-label="日"></select>
           </div>
@@ -10294,7 +10302,7 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
 
   /* ---------- 出生日期：年份点开 = 平铺网格；月/日/时/分 仍是下拉 ---------- */
-  var DP = { y: null };
+  var DP = { y: 1990 };
   var PY = { year: null };
 
   function buildGrid(el, items, onPick) {
@@ -10402,6 +10410,7 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
       if (tb && tb.dataset.tab) { setChartTab(tb.dataset.tab); return; }
       if (e.target.closest('#btn-save-chart')) { saveChartImage(); return; }
       if (e.target.closest('[data-reform]')) { e.preventDefault(); show('step1'); return; }
+      if (e.target.closest('[data-next]')) { e.preventDefault(); showNextYears(); return; }
       var ch = state.chart; if (!ch) return;
       var dyEl = e.target.closest('[data-dy]');
       if (dyEl) {
@@ -11107,16 +11116,16 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
 
   /* 不做年份过滤：重点年份 / 备选年份 = 匹配分前 6（客户常拿爸妈 / 已婚朋友的八字来验证） */
   function futureView(res) {
+    if (state.nextMode) return { first: res.first, second: [], past: [], future: true, cy: new Date().getFullYear() };
     return { first: res.first, second: res.second, past: [], future: true, cy: new Date().getFullYear() };
   }
 
   function conclusionHtml(res, fv) {
     if (!fv.first.length) return '';
-    var gzOf = function (r) { return '<span class="gz">（<span class="v">' + r.gz + '</span>）</span>'; };
     var big = fv.first.map(function (r, i) {
-      return '<span class="cc-yr' + (i === 0 ? ' top' : '') + '">' + r.year + gzOf(r) + '</span>';
+      return '<span class="cc-yr' + (i === 0 ? ' top' : '') + '">' + r.year + '</span>';
     }).join('');
-    var sec = fv.second.map(function (r) { return '<span class="cc-yr sm">' + r.year + gzOf(r) + '</span>'; }).join('');
+    var sec = fv.second.map(function (r) { return '<span class="cc-yr sm">' + r.year + '</span>'; }).join('');
     var expired = !fv.future;
     var thisYear = new Date().getFullYear();
     var allPast = fv.first.concat(fv.second).every(function (r) { return r.year < thisYear; });
@@ -11126,15 +11135,16 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
       (sec ? '<div class="cc-line"><span class="cc-lab">备选年份</span>' + sec + '</div>' : '') +
       '<p class="cc-why">按规则匹配分从高到低排，越靠前依据越足。</p>' +
       (expired ? '<p class="hint">你的 20–35 岁适婚窗口（' + res.window.start.getFullYear() + '–' + res.window.end.getFullYear() + '）已经结束，上面是窗口内的验证候选 —— 想看 35 岁之后的阶段，可以扫页尾二维码咨询。</p>' : '') +
-      (allPast ? nextAfterHtml() : '') +
+      (state.nextMode ? '<p class="hint">按同一套规则，从今年起往后 12 年重新筛出的前 3 个流年。</p>' : '') +
+      (!state.nextMode && allPast ? '<p class="cc-more-row"><a href="#" class="cc-more" data-next="1">以上流年全部错过？请看往后。</a></p>' : '') +
       '<div class="cc-cta"><a href="#cc-consult" class="cc-act">一对一咨询 ↓</a><a href="#btn-save" class="cc-act">保存结果图片 ↓</a></div>' +
       '</div>';
   }
 
-  /* 上面给的年份全都过了（未婚 / 错过）：按同一套规则从今年起往后 12 年重算，只取匹配分最高的 3 个流年 */
-  function nextAfterHtml() {
+  /* 「以上流年全部错过？请看往后。」→ 按同一套规则从今年起往后 12 年重算，只取前 3 个流年，重绘结果页 */
+  function showNextYears() {
     var ch = state.chart;
-    if (!ch) return '';
+    if (!ch) return;
     var now = new Date();
     var start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     var end = new Date(start.getTime());
@@ -11143,15 +11153,10 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
     try {
       nx = BZ_ANALYSIS.analyseChart(ch, { engineOpts: { window: { start: start, end: end }, noAgePenalty: true } });
     } catch (e) { console.error(e); }
-    if (!nx || !nx.cand.length) return '';
-    var top = nx.cand.slice(0, 3);
-    return '<div class="cc-next">' +
-      '<div class="cc-next-k">都错过了 / 还没结？往后看这 3 年 →</div>' +
-      '<div class="cc-line">' + top.map(function (r) {
-        return '<span class="cc-yr">' + r.year + '<span class="gz">（<span class="v">' + r.gz + '</span>）</span></span>';
-      }).join('') + '</div>' +
-      '<p class="hint">按同一套规则，从今年起往后 12 年重新筛出的 3 个流年（不受 20–35 岁窗口限制）。</p>' +
-      '</div>';
+    if (!nx || !nx.cand.length) { toast('往后 12 年没有筛出合格流年'); return; }
+    state.nextMode = true;
+    renderResult(nx);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function pastHtml(res, list) {
@@ -11239,6 +11244,7 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
   function onGo() {
     if (!state.chart) return;
     try {
+      state.nextMode = false;
       var res = BZ_ANALYSIS.analyseChart(state.chart);
       renderResult(res);
       show('step3');
