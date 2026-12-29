@@ -488,6 +488,19 @@ body.is-result .hero #btn-demo { display: none; }
 .rv-msg { flex: 1; color: var(--ink); word-break: break-word; }
 .rv-date { color: var(--muted); font-size: 12px; flex: none; }
 
+/* ===== 结论卡 v2：年份三格铺满、重点/备选同字号、更醒目 ===== */
+.card.cc { padding: 16px 14px 14px; border: 1.5px solid #e0b89f; box-shadow: 0 8px 20px rgba(165,52,42,.12); }
+.card.cc .cc-k { display: inline-block; font-size: 12.5px; letter-spacing: 2px; color: #fff7ee; background: var(--accent); padding: 4px 12px; border-radius: 999px; margin: 0 0 6px; }
+.card.cc .cc-line { display: flex; align-items: stretch; flex-wrap: nowrap; gap: 8px; margin-top: 8px; white-space: normal; }
+.card.cc .cc-lab { flex: none; width: 3.9em; display: flex; align-items: center; font-size: 13px; color: var(--ink-2); letter-spacing: 1px; line-height: 1.35; }
+.card.cc .cc-yr { flex: 1 1 0; text-align: center; font-size: clamp(22px, 7vw, 30px); line-height: 1.25; padding: 6px 0 8px; border-radius: 12px; background: var(--accent); border: 1px solid var(--accent); color: #fff7ee; letter-spacing: 1px; }
+.card.cc .cc-yr.top { background: #7c241c; border-color: #7c241c; }
+.card.cc .cc-yr.sm { flex: 1 1 0; font-size: clamp(22px, 7vw, 30px); font-weight: 700; color: var(--ink); background: #fff; border: 1.5px dashed rgba(165,52,42,.45); }
+.card.cc .cc-why { margin-top: 10px; }
+
+/* 结论卡 v2 微调：标签不换行 */
+.card.cc .cc-lab { width: auto; white-space: nowrap; flex: none; }
+
 </style>
 </head>
 <body>
