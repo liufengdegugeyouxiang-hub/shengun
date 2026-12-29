@@ -468,6 +468,18 @@ body.is-result .hero #btn-demo { display: none; }
 .cc-more-row { margin: 8px 0 0; }
 .cc-more { font-size: 14px; color: var(--accent-2); text-decoration: none; border-bottom: 1px solid rgba(165,52,42,.3); }
 
+/* 结论卡：反馈 / 评价 */
+.cc-fb-row { margin: 8px 0 0; font-size: 13px; }
+.cc-fb { color: var(--accent-2); text-decoration: none; border-bottom: 1px solid rgba(165,52,42,.3); }
+.cc-fb-sep { color: var(--line); margin: 0 6px; }
+
+/* 反馈 / 评价弹窗 */
+.fb-line { font-size: 13.5px; margin: 6px 0; line-height: 1.6; }
+.fb-in { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font-family: inherit; font-size: 15px; margin-top: 4px; }
+.fb-stars { display: flex; gap: 6px; justify-content: center; margin: 6px 0 10px; }
+.fb-star { font-size: 30px; line-height: 1; background: none; border: 0; color: #d8cdbd; cursor: pointer; padding: 0 2px; }
+.fb-star.on { color: #c9952b; }
+
 </style>
 </head>
 <body>
@@ -609,6 +621,15 @@ body.is-result .hero #btn-demo { display: none; }
 
   <!-- 离屏：结果分享图 -->
   <div id="shareCard" style="position:fixed;left:-10000px;top:0;width:720px;background:#f5efe3;"></div>
+  <div id="fbModal" class="modal" style="display:none">
+    <div class="modal-box" id="fbBox">
+      <div id="fbBody"></div>
+      <div class="btn-row">
+        <button class="btn ghost small" id="fbClose" type="button">关闭</button>
+      </div>
+    </div>
+  </div>
+
   <div id="shareModal" class="modal" style="display:none">
     <div class="modal-box">
       <div class="modal-title">长按图片保存到相册，或点「下载图片」</div>
@@ -10419,6 +10440,12 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
     $('#btn-copy').addEventListener('click', copyResult);
     $('#btn-save').addEventListener('click', saveResultImage);
     $('#shareClose').addEventListener('click', closeShareModal);
+    $('#fbModal').addEventListener('click', function (e) {
+      if (e.target === this || e.target.closest('#fbClose')) { closeFb(); return; }
+      var st = e.target.closest('.fb-star');
+      if (st) { state.fbStar = +st.dataset.star; paintStars(); return; }
+      if (e.target.closest('#fbCopy')) fbCopy();
+    });
     $('#btn-demo').addEventListener('click', fillDemo);
     /* 结果页：排盘 tab 切换 / 专业细盘点大运流年 / 保存排盘图片 */
     $('#result-body').addEventListener('click', function (e) {
@@ -10427,6 +10454,7 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
       if (e.target.closest('#btn-save-chart')) { saveChartImage(); return; }
       if (e.target.closest('[data-reform]')) { e.preventDefault(); show('step1'); return; }
       if (e.target.closest('[data-next]')) { e.preventDefault(); showNextYears(); return; }
+      if (e.target.closest('[data-fb]')) { e.preventDefault(); openFb(e.target.closest('[data-fb]').dataset.fb); return; }
       var ch = state.chart; if (!ch) return;
       var dyEl = e.target.closest('[data-dy]');
       if (dyEl) {
@@ -11053,38 +11081,38 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
     var palace = res.pillars[2][1];
 
     if (res.starEl === res.yin) {
-      if (r.both) out.push('<b>星印同现</b>：流年见' + res.yin + ' —— 本盘印与配偶星同气（都属' + res.yin + '），见' + res.yin + '就是星、印一起到');
-      else if (r.starSeen) out.push('<b>星到</b>：流年见' + res.starEl + '（配偶星之气；本盘印星同气）');
+      if (r.both) out.push('<b>桃花 + 安家，一次全中</b>：今年流年就带 ' + res.yin + ' —— 你盘里的「桃花信号」和「安家信号」是同一个字');
+      else if (r.starSeen) out.push('<b>桃花亮了一下</b>：今年流年带 ' + res.starEl + '（你盘的桃花和安家是同一个五行）');
     } else {
-      if (r.both) out.push('<b>星印同现</b>：流年既见印（' + res.yin + '），又见配偶星（' + res.starEl + '）');
-      else if (r.starSeen) out.push('<b>星到</b>：流年见配偶星之气（' + res.starEl + '）');
-      else if (r.yinSeen) out.push('<b>印到</b>：流年见印（' + res.yin + '）');
+      if (r.both) out.push('<b>桃花 + 安家，双喜临门</b>：今年流年既有「安家」（' + res.yin + '），又撞上「桃花」（' + res.starEl + '），最像要办事的一年');
+      else if (r.starSeen) out.push('<b>桃花亮了</b>：今年流年带着配偶星的味儿（' + res.starEl + '）');
+      else if (r.yinSeen) out.push('<b>安家信号亮了</b>：今年流年带印（' + res.yin + '）—— 领证、安家这类事的一年');
     }
-    if (r.adj && !r.both) out.push('<b>邻年接气</b>：本年只到' + (r.starSeen ? '星' : '印') + '，靠相邻年份的' + (r.starSeen ? '印' : '星') + '接上（相邻 ' + r.nAdj + ' 个）');
+    if (r.adj && !r.both) out.push('<b>隔壁年接上了</b>：今年只到一半（' + (r.starSeen ? '桃花' : '安家') + '），靠隔壁年份的另一半凑齐（前后 ' + r.nAdj + ' 年都算）');
 
     if (r.palace) {
-      if (r.palace === '值') out.push('<b>婚宫伏吟</b>：流年支 ' + z + ' 与日支（婚姻宫）' + palace + ' 相同，引动婚姻宫');
-      else out.push('<b>婚宫逢' + r.palace + '</b>：流年支 ' + z + ' 与日支（婚姻宫）' + palace + ' 相' + r.palace + '，引动婚姻宫');
+      if (r.palace === '值') out.push('<b>婚姻宫「撞衫」了</b>：流年支 ' + z + ' 跟你的婚姻宫 ' + palace + ' 一模一样 —— 感情的事容易被摆上台面');
+      else out.push('<b>婚姻宫被「' + r.palace + '」了一下</b>：流年支 ' + z + ' 和你的婚姻宫 ' + palace + ' 相' + r.palace + ' —— 感情的弦会被拨动');
     }
-    if (r.triPalace) out.push('<b>婚宫半合</b>：流年支 ' + z + ' 与日支 ' + palace + ' 成三合半合');
+    if (r.triPalace) out.push('<b>婚姻宫来搭伙</b>：流年支 ' + z + ' 跟婚姻宫 ' + palace + ' 是半合，凑成一伙');
 
-    if (r.five) out.push('<b>日主五合</b>：流年干 ' + g + ' 与日主 ' + res.dm + ' 天干五合 —— 合主有情，择年优先');
-    if (r.yinTou) out.push('<b>印透干</b>：流年天干 ' + g + ' 即印（' + res.yin + '）');
-    if (r.starTou) out.push('<b>星透干</b>：流年天干 ' + g + ' 即配偶星（' + res.starEl + '）');
+    if (r.five) out.push('<b>日主被「合」住了</b>：流年天干 ' + g + ' 跟日主 ' + res.dm + ' 天干五合 —— 合主有情，这一年容易「有主」');
+    if (r.yinTou) out.push('<b>安家信号挂在天上</b>：流年天干 ' + g + ' 就是印（' + res.yin + '）');
+    if (r.starTou) out.push('<b>桃花挂在天上</b>：流年天干 ' + g + ' 就是配偶星（' + res.starEl + '）');
 
-    if (r.rootDm) out.push('<b>日主得根</b>：' + z + ' 为日主 ' + res.dm + ' 之根');
-    if (r.rootSt) out.push('<b>配偶星得根</b>：' + z + ' 为 ' + res.star + ' 之根');
+    if (r.rootDm) out.push('<b>自己站稳了</b>：' + z + ' 是日主 ' + res.dm + ' 的根 —— 有底气');
+    if (r.rootSt) out.push('<b>桃花有根了</b>：' + z + ' 是 ' + res.star + ' 的根');
 
     if (res.s1.indexOf('我') >= 0 && (r.supDm || r.dySupDm)) {
-      out.push('<b>日主立得住</b>：' + (r.supDm ? (r.supDmReasons || []).join('、') : '大运帮身（' + r.dy + '）') + ' → 特殊 1「日主无根」此年通关');
+      out.push('<b>自己这关过了</b>：' + (r.supDm ? (r.supDmReasons || []).join('、') : '大运帮身（' + r.dy + '）') + ' —— 命里「自己没根」的短板，今年补上了');
     }
     if (res.s1.indexOf('星') >= 0 && (r.supSt || r.dySupSt)) {
-      out.push('<b>配偶星立得住</b>：' + (r.supSt ? (r.supStReasons || []).join('、') : '大运帮身（' + r.dy + '）') + ' → 特殊 1「星无根」此年通关');
+      out.push('<b>桃花这关过了</b>：' + (r.supSt ? (r.supStReasons || []).join('、') : '大运帮身（' + r.dy + '）') + ' —— 命里「桃花没根」的短板，今年补上了');
     }
-    if (res.s2 && r.starSeen) out.push('<b>特殊 2（星只藏干）</b>：本年见 ' + res.starEl + '，合「见星」条件');
-    if (r.dyStar || r.dyYin) out.push('<b>大运同气</b>：大运 ' + r.dy + ' ' + (r.dyStar ? '见配偶星' : '') + (r.dyStar && r.dyYin ? '、' : '') + (r.dyYin ? '见印' : ''));
+    if (res.s2 && r.starSeen) out.push('<b>藏着的桃花露面了</b>：今年流年见 ' + res.starEl + '，藏干里的也算数');
+    if (r.dyStar || r.dyYin) out.push('<b>这步大运也帮腔</b>：大运 ' + r.dy + ' ' + (r.dyStar ? '带桃花' : '') + (r.dyStar && r.dyYin ? '、' : '') + (r.dyYin ? '带安家' : ''));
 
-    if (!out.length) out.push(r.ok ? ('<b>入选</b>：' + ((r.why || []).join('、') || '合星印条件')) : '<b>综合入选</b>：本年星印未全合，靠婚龄先验与其它依据排到这里');
+    if (!out.length) out.push(r.ok ? ('<b>条件凑合</b>：' + ((r.why || []).join('、') || '合星印条件')) : '<b>综合入选</b>：桃花和安家没凑齐，但婚龄 + 其它信号把它推上来了');
     return out;
   }
 
@@ -11151,6 +11179,7 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
       (expired ? '<p class="hint">你的 20–35 岁适婚窗口（' + res.window.start.getFullYear() + '–' + res.window.end.getFullYear() + '）已经结束，上面是窗口内的验证候选 —— 想看 35 岁之后的阶段，可以扫页尾二维码咨询。</p>' : '') +
       (state.nextMode ? '<p class="hint">按同一套规则，从今年起往后 12 年重新筛出的前 3 个流年。</p>' : '') +
       (!state.nextMode ? '<p class="cc-more-row"><a href="#" class="cc-more" data-next="1">以上流年全部错过？请看往后。</a></p>' : '') +
+      '<p class="cc-fb-row"><a href="#" class="cc-fb" data-fb="year">📮 反馈：实际哪年结的婚？</a><span class="cc-fb-sep">|</span><a href="#" class="cc-fb" data-fb="star">⭐ 给网站打个分</a></p>' +
       '<div class="cc-cta"><a href="#cc-consult" class="cc-act">一对一咨询 ↓</a><a href="#btn-save" class="cc-act">保存结果图片 ↓</a></div>' +
       '</div>';
   }
@@ -11290,6 +11319,92 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
   }
 
   /* ---------- 保存结果图片（html2canvas → PNG） ---------- */
+  /* ---------- 反馈 / 评价（复制文本 → 发微信或小红书私信） ---------- */
+  function openFb(kind) {
+    var res = state.res, ch = state.chart;
+    if (!res || !ch) return;
+    var v = state.view || { first: res.first, second: res.second };
+    var fy = v.first.map(function (r) { return r.year; }).join(' ');
+    var sy = v.second.map(function (r) { return r.year; }).join(' ');
+    state.fbKind = kind;
+    if (!state.fbStar) state.fbStar = 5;
+    var h = '';
+    if (kind === 'year') {
+      h += '<div class="modal-title">反馈：实际哪年结的婚？</div>' +
+        '<p class="fb-line">你的八字：<b>' + ch.pillars.join(' ') + '</b>（' + ch.birthYear + ' 年 · ' + ch.sex + '）</p>' +
+        '<p class="fb-line">页面给的：重点年份 ' + fy + (sy ? '；备选年份 ' + sy : '') + '</p>' +
+        '<p class="fb-line">实际结婚年份：<input id="fbYear" class="fb-in" type="number" inputmode="numeric" placeholder="如 2014"></p>' +
+        '<p class="fb-line">备注（选填）：<input id="fbNote" class="fb-in" type="text" placeholder="如：2014 年办酒；或没在这几年"></p>' +
+        '<div class="btn-row"><button class="btn small" id="fbCopy" type="button">复制反馈内容</button></div>' +
+        '<p class="hint">复制后发给神棍（微信 / 小红书私信都可以）。你的一条反馈，能让算法更准一点。</p>';
+    } else {
+      h += '<div class="modal-title">给网站打个分</div>' +
+        '<div class="fb-stars" id="fbStars">' +
+        [1, 2, 3, 4, 5].map(function (i) { return '<button type="button" class="fb-star" data-star="' + i + '">★</button>'; }).join('') +
+        '</div>' +
+        '<p class="fb-line">想说的话（选填）：<input id="fbMsg" class="fb-in" type="text" placeholder="哪里好用 / 哪里不准 / 想加什么"></p>' +
+        '<div class="btn-row"><button class="btn small" id="fbCopy" type="button">复制评价内容</button></div>' +
+        '<p class="hint">复制后发给神棍（微信 / 小红书私信都可以）。</p>';
+    }
+    h += '<p class="hint"><a class="cc-more" href="https://xhslink.com/o/4X4fCGmyisI" target="_blank" rel="noopener">去小红书找神棍 →</a></p>';
+    $('#fbBody').innerHTML = h;
+    $('#fbModal').style.display = 'block';
+    document.body.style.overflow = 'hidden';
+    paintStars();
+  }
+
+  function paintStars() {
+    Array.prototype.forEach.call(document.querySelectorAll('#fbStars .fb-star'), function (b) {
+      b.classList.toggle('on', +b.dataset.star <= (state.fbStar || 5));
+    });
+  }
+
+  function closeFb() {
+    $('#fbModal').style.display = 'none';
+    document.body.style.overflow = '';
+  }
+
+  function fbCopy() {
+    var res = state.res, ch = state.chart;
+    if (!res || !ch) return;
+    var t = '';
+    if (state.fbKind === 'year') {
+      var y = ($('#fbYear') ? $('#fbYear').value : '').trim();
+      var note = ($('#fbNote') ? $('#fbNote').value : '').trim();
+      var v = state.view || { first: res.first, second: res.second };
+      t = '【结婚应期反馈】\n八字：' + ch.pillars.join(' ') + '（' + ch.birthYear + ' 年 · ' + ch.sex + '）\n' +
+        '页面给的重点年份：' + v.first.map(function (r) { return r.year; }).join(' ') +
+        (v.second.length ? '；备选：' + v.second.map(function (r) { return r.year; }).join(' ') : '') + '\n' +
+        '实际结婚年份：' + (y || '（没填）') + (note ? '\n备注：' + note : '');
+    } else {
+      var msg = ($('#fbMsg') ? $('#fbMsg').value : '').trim();
+      t = '【网站评价】神棍·结婚应期 → ' + (state.fbStar || 5) + ' 星' + (msg ? '\n' + msg : '');
+    }
+    function fallbackCopy(txt) {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) { toast('已复制，发给神棍就行'); return; }
+      var box = document.getElementById('fbManual');
+      if (!box) {
+        box = document.createElement('textarea');
+        box.id = 'fbManual'; box.className = 'fb-in'; box.rows = 5; box.readOnly = true;
+        $('#fbBody').appendChild(box);
+      }
+      box.value = txt;
+      box.focus(); box.select();
+      toast('没复制成功：长按下面文字手动复制');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { toast('已复制，发给神棍就行'); }, function () { fallbackCopy(t); });
+    } else {
+      fallbackCopy(t);
+    }
+  }
+
   function closeShareModal() {
     $('#shareModal').style.display = 'none';
     document.body.style.overflow = '';
