@@ -11081,38 +11081,38 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
     var palace = res.pillars[2][1];
 
     if (res.starEl === res.yin) {
-      if (r.both) out.push('<b>桃花 + 安家，一次全中</b>：今年流年就带 ' + res.yin + ' —— 你盘里的「桃花信号」和「安家信号」是同一个字');
-      else if (r.starSeen) out.push('<b>桃花亮了一下</b>：今年流年带 ' + res.starEl + '（你盘的桃花和安家是同一个五行）');
+      if (r.both) out.push('<b>星印同现</b>：流年见' + res.yin + ' —— 本盘印与配偶星同气（都属' + res.yin + '），见' + res.yin + '就是星、印一起到');
+      else if (r.starSeen) out.push('<b>星到</b>：流年见' + res.starEl + '（配偶星之气；本盘印星同气）');
     } else {
-      if (r.both) out.push('<b>桃花 + 安家，双喜临门</b>：今年流年既有「安家」（' + res.yin + '），又撞上「桃花」（' + res.starEl + '），最像要办事的一年');
-      else if (r.starSeen) out.push('<b>桃花亮了</b>：今年流年带着配偶星的味儿（' + res.starEl + '）');
-      else if (r.yinSeen) out.push('<b>安家信号亮了</b>：今年流年带印（' + res.yin + '）—— 领证、安家这类事的一年');
+      if (r.both) out.push('<b>星印同现</b>：流年既见印（' + res.yin + '），又见配偶星（' + res.starEl + '）');
+      else if (r.starSeen) out.push('<b>星到</b>：流年见配偶星之气（' + res.starEl + '）');
+      else if (r.yinSeen) out.push('<b>印到</b>：流年见印（' + res.yin + '）');
     }
-    if (r.adj && !r.both) out.push('<b>隔壁年接上了</b>：今年只到一半（' + (r.starSeen ? '桃花' : '安家') + '），靠隔壁年份的另一半凑齐（前后 ' + r.nAdj + ' 年都算）');
+    if (r.adj && !r.both) out.push('<b>邻年接气</b>：本年只到' + (r.starSeen ? '星' : '印') + '，靠相邻年份的' + (r.starSeen ? '印' : '星') + '接上（相邻 ' + r.nAdj + ' 个）');
 
     if (r.palace) {
-      if (r.palace === '值') out.push('<b>婚姻宫「撞衫」了</b>：流年支 ' + z + ' 跟你的婚姻宫 ' + palace + ' 一模一样 —— 感情的事容易被摆上台面');
-      else out.push('<b>婚姻宫被「' + r.palace + '」了一下</b>：流年支 ' + z + ' 和你的婚姻宫 ' + palace + ' 相' + r.palace + ' —— 感情的弦会被拨动');
+      if (r.palace === '值') out.push('<b>婚宫伏吟</b>：流年支 ' + z + ' 与日支（婚姻宫）' + palace + ' 相同，引动婚姻宫');
+      else out.push('<b>婚宫逢' + r.palace + '</b>：流年支 ' + z + ' 与日支（婚姻宫）' + palace + ' 相' + r.palace + '，引动婚姻宫');
     }
-    if (r.triPalace) out.push('<b>婚姻宫来搭伙</b>：流年支 ' + z + ' 跟婚姻宫 ' + palace + ' 是半合，凑成一伙');
+    if (r.triPalace) out.push('<b>婚宫半合</b>：流年支 ' + z + ' 与日支 ' + palace + ' 成三合半合');
 
-    if (r.five) out.push('<b>日主被「合」住了</b>：流年天干 ' + g + ' 跟日主 ' + res.dm + ' 天干五合 —— 合主有情，这一年容易「有主」');
-    if (r.yinTou) out.push('<b>安家信号挂在天上</b>：流年天干 ' + g + ' 就是印（' + res.yin + '）');
-    if (r.starTou) out.push('<b>桃花挂在天上</b>：流年天干 ' + g + ' 就是配偶星（' + res.starEl + '）');
+    if (r.five) out.push('<b>日主五合</b>：流年干 ' + g + ' 与日主 ' + res.dm + ' 天干五合 —— 合主有情，择年优先');
+    if (r.yinTou) out.push('<b>印透干</b>：流年天干 ' + g + ' 即印（' + res.yin + '）');
+    if (r.starTou) out.push('<b>星透干</b>：流年天干 ' + g + ' 即配偶星（' + res.starEl + '）');
 
-    if (r.rootDm) out.push('<b>自己站稳了</b>：' + z + ' 是日主 ' + res.dm + ' 的根 —— 有底气');
-    if (r.rootSt) out.push('<b>桃花有根了</b>：' + z + ' 是 ' + res.star + ' 的根');
+    if (r.rootDm) out.push('<b>日主得根</b>：' + z + ' 为日主 ' + res.dm + ' 之根');
+    if (r.rootSt) out.push('<b>配偶星得根</b>：' + z + ' 为 ' + res.star + ' 之根');
 
     if (res.s1.indexOf('我') >= 0 && (r.supDm || r.dySupDm)) {
-      out.push('<b>自己这关过了</b>：' + (r.supDm ? (r.supDmReasons || []).join('、') : '大运帮身（' + r.dy + '）') + ' —— 命里「自己没根」的短板，今年补上了');
+      out.push('<b>日主立得住</b>：' + (r.supDm ? (r.supDmReasons || []).join('、') : '大运帮身（' + r.dy + '）') + ' → 特殊 1「日主无根」此年通关');
     }
     if (res.s1.indexOf('星') >= 0 && (r.supSt || r.dySupSt)) {
-      out.push('<b>桃花这关过了</b>：' + (r.supSt ? (r.supStReasons || []).join('、') : '大运帮身（' + r.dy + '）') + ' —— 命里「桃花没根」的短板，今年补上了');
+      out.push('<b>配偶星立得住</b>：' + (r.supSt ? (r.supStReasons || []).join('、') : '大运帮身（' + r.dy + '）') + ' → 特殊 1「星无根」此年通关');
     }
-    if (res.s2 && r.starSeen) out.push('<b>藏着的桃花露面了</b>：今年流年见 ' + res.starEl + '，藏干里的也算数');
-    if (r.dyStar || r.dyYin) out.push('<b>这步大运也帮腔</b>：大运 ' + r.dy + ' ' + (r.dyStar ? '带桃花' : '') + (r.dyStar && r.dyYin ? '、' : '') + (r.dyYin ? '带安家' : ''));
+    if (res.s2 && r.starSeen) out.push('<b>特殊 2（星只藏干）</b>：本年见 ' + res.starEl + '，合「见星」条件');
+    if (r.dyStar || r.dyYin) out.push('<b>大运同气</b>：大运 ' + r.dy + ' ' + (r.dyStar ? '见配偶星' : '') + (r.dyStar && r.dyYin ? '、' : '') + (r.dyYin ? '见印' : ''));
 
-    if (!out.length) out.push(r.ok ? ('<b>条件凑合</b>：' + ((r.why || []).join('、') || '合星印条件')) : '<b>综合入选</b>：桃花和安家没凑齐，但婚龄 + 其它信号把它推上来了');
+    if (!out.length) out.push(r.ok ? ('<b>入选</b>：' + ((r.why || []).join('、') || '合星印条件')) : '<b>综合入选</b>：本年星印未全合，靠婚龄先验与其它依据排到这里');
     return out;
   }
 
