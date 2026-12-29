@@ -597,7 +597,7 @@ body.is-result .hero #btn-demo { display: none; }
     <h3>常见问题</h3>
     <details><summary>不知道出生时辰怎么办？</summary><p>填表时把「不知道出生时辰」勾上，会按 12 个时辰各排一版对照，看哪一版的配偶星与应期更贴近你的实际情况。</p></details>
     <details><summary>为什么给出好几个年份，不是某一年？</summary><p>应期本是一组候选：同一八字的人不会都在同一年结婚。页面按「匹配分」从高到低给出重点年份 3 年、备选年份 3 年，越靠前依据越足；不按年份过滤（往年、未来的候选都在），也可以拿爸妈或已婚朋友的八字来验证。</p></details>
-    <details><summary>「匹配分」是概率吗？</summary><p>不是。它是按规则逐条加减出来的依据分（满分约 10 分），只用于同一张盘内部排序，不代表「百分之多少会结婚」。</p></details>
+    <details><summary>「匹配分」是概率吗？</summary><p>不是。它是「婚龄先验 + 命理依据」的综合分，只用于同一张盘内部排序，不代表「百分之多少会结婚」。</p></details>
     <details><summary>我的出生信息会被保存吗？</summary><p>不会。排盘与分析全部在你的浏览器本地完成，不上传、不保存，也没有后台数据库。</p></details>
     <details><summary>本页免费吗？</summary><p>免费。页尾的二维码只是可选的一对一咨询 / 小红书入口，不扫码也能看完整结果。</p></details>
   </section>
@@ -9523,11 +9523,20 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
       if (r.dyStar || r.dyYin) sc += 0.4;
       if (r.age < 25 && input.birthYear >= 1995) sc -= 1.5;
       if (r.frac < 0.2) sc -= 1.5;
-      if (!(input.opts && input.opts.noAgePenalty)) sc -= 0.12 * Math.abs(r.age - ctr);
+      /* 排序 v2（2026-12-29）：命理分 + 年龄先验（|age−ctr|×0.8）− 不合星印 0.5
+         命理分另存 r.ming；opt.legacyScore 走旧版（0.12），opt.noAgePenalty 只按命理分（「往后看」） */
+      r.ming = Math.round(sc * 1000) / 1000;
+      const opt = input.opts || {};
+      if (opt.legacyScore) {
+        sc -= 0.12 * Math.abs(r.age - ctr);
+      } else if (!opt.noAgePenalty) {
+        sc -= (opt.ageW != null ? opt.ageW : 0.8) * Math.abs(r.age - ctr);
+        if (!r.ok) sc -= (opt.notOkPenalty != null ? opt.notOkPenalty : 0.5);
+      }
       r.score = Math.round(sc * 1000) / 1000;
     });
 
-    const cand = rows.filter(function (r) { return r.ok; }).sort(function (a, b) {
+    const cand = rows.slice().sort(function (a, b) {
       return b.score - a.score || a.year - b.year;
     });
     const first = cand.slice(0, 3), second = cand.slice(3, 6), backup = cand.slice(6, 12);
@@ -10199,16 +10208,12 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
         res.rows.forEach(function (r) {
           var m = merged.rows.filter(function (x) { return x.year === r.year; })[0];
           if (!m) { merged.rows.push(Object.assign({}, r)); return; }
-          if (r.ok && (!m.ok || r.score > m.score)) {
-            Object.assign(m, r);
-          } else if (!m.ok && r.score > m.score) {
-            Object.assign(m, r);
-          }
+          if (r.score > m.score) Object.assign(m, r);
         });
       }
     }
 
-    merged.cand = merged.rows.filter(function (r) { return r.ok; }).sort(function (a, b) {
+    merged.cand = merged.rows.slice().sort(function (a, b) {
       return b.score - a.score || a.year - b.year;
     });
     merged.first = merged.cand.slice(0, 3);
@@ -11037,7 +11042,7 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
       '<span class="y">' + r.year + '</span><span class="g">' + r.gz + '</span>' +
       '<span class="age">' + r.age + ' 岁</span>' +
       '<span class="dy">大运 ' + (r.dy || '—') + '</span>' +
-      '<span class="sc" title="规则匹配分（满分约 10，不是概率）">匹配分 ' + (r.score != null ? r.score.toFixed(1) : '') + '</span></div>' +
+      '<span class="sc" title="综合匹配分（婚龄先验 + 命理依据，不是概率）">匹配分 ' + (r.score != null ? r.score.toFixed(1) : '') + '</span></div>' +
       '<ul class="yr2-why">' + items.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul></div>';
   }
 
@@ -11079,7 +11084,7 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
     if (res.s2 && r.starSeen) out.push('<b>特殊 2（星只藏干）</b>：本年见 ' + res.starEl + '，合「见星」条件');
     if (r.dyStar || r.dyYin) out.push('<b>大运同气</b>：大运 ' + r.dy + ' ' + (r.dyStar ? '见配偶星' : '') + (r.dyStar && r.dyYin ? '、' : '') + (r.dyYin ? '见印' : ''));
 
-    if (!out.length) out.push('<b>入选</b>：' + (r.why || []).join('、'));
+    if (!out.length) out.push(r.ok ? ('<b>入选</b>：' + ((r.why || []).join('、') || '合星印条件')) : '<b>综合入选</b>：本年星印未全合，靠婚龄先验与其它依据排到这里');
     return out;
   }
 
@@ -11142,7 +11147,7 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
       '<div class="cc-k">' + (expired ? '20–35 岁适婚窗口已过 · 窗口内候选（验证用）' : '你的结婚应期 · 结论') + '</div>' +
       '<div class="cc-line"><span class="cc-lab">重点年份</span>' + big + '</div>' +
       (sec ? '<div class="cc-line"><span class="cc-lab">备选年份</span>' + sec + '</div>' : '') +
-      '<p class="cc-why">按规则匹配分从高到低排，越靠前依据越足。</p>' +
+      '<p class="cc-why">按「婚龄先验 + 命理依据」综合排序，越靠前越优先。</p>' +
       (expired ? '<p class="hint">你的 20–35 岁适婚窗口（' + res.window.start.getFullYear() + '–' + res.window.end.getFullYear() + '）已经结束，上面是窗口内的验证候选 —— 想看 35 岁之后的阶段，可以扫页尾二维码咨询。</p>' : '') +
       (state.nextMode ? '<p class="hint">按同一套规则，从今年起往后 12 年重新筛出的前 3 个流年。</p>' : '') +
       (!state.nextMode ? '<p class="cc-more-row"><a href="#" class="cc-more" data-next="1">以上流年全部错过？请看往后。</a></p>' : '') +
@@ -11211,7 +11216,7 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
       h.push(tierHtml(res, 'tier-1', '重点年份', 'b1', fv.first));
       if (fv.second.length) h.push(tierHtml(res, 'tier-2', '备选年份', 'b2', fv.second));
       h.push('<p class="hint" style="margin:8px 4px 0">应期本是一组候选年：同一八字的人不会都在同一年结婚；越靠前越优先，重点年份不一定命中，备选年份是同一组候选的延续。未按年份过滤 —— 也可以拿爸妈或已婚朋友的八字来验一验。</p>' +
-        '<p class="hint" style="margin:4px 4px 0">「匹配分」是按规则加减出的依据分（满分约 10 分），只用于本盘内部排序，<b>不是概率</b>。</p>');
+        '<p class="hint" style="margin:4px 4px 0">排序 = 婚龄先验（越贴近 25–30 岁越靠前）+ 命理依据分；「匹配分」只用于本盘内部排序，<b>不是概率</b>。</p>');
     }
 
     h.push(consultHtml());
