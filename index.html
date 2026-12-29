@@ -453,6 +453,13 @@ body.is-result .hero #btn-demo { display: none; }
 .cc-yr { font-size: clamp(15px, 5vw, 22px); }
 .cc-yr.sm { font-size: clamp(13px, 4.4vw, 19px); }
 
+/* 年份后干支竖排：乙 / 巳 */
+.cc-yr .gz .v { display: inline-block; width: 1em; line-height: 1.02; text-align: center; vertical-align: -0.02em; }
+
+/* 结论卡：都错过了 → 往后看 3 年 */
+.cc-next { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.cc-next-k { font-size: 13px; color: var(--ink-2); margin-bottom: 2px; }
+
 </style>
 </head>
 <body>
@@ -9387,8 +9394,13 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
 
     /* 婚龄窗口：女满20、男满22 → 满36岁前（按生日）；opts.minAge 可覆盖（旧复测用 20） */
     const startAge = (input.opts && input.opts.minAge) || (sex === '女' ? 20 : 22);
-    const wStart = addYears(input.birthDate, startAge);
-    const wEnd = addYears(input.birthDate, 36);
+    let wStart = addYears(input.birthDate, startAge);
+    let wEnd = addYears(input.birthDate, 36);
+    /* 可选：外部指定窗口（用于「都错过了，往后看几年」） */
+    if (input.opts && input.opts.window) {
+      wStart = new Date(input.opts.window.start);
+      wEnd = new Date(input.opts.window.end);
+    }
 
     /* 大运（只取与窗口有交集的） */
     const dys = (input.dayun || []).filter(function (d) {
@@ -9502,7 +9514,7 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
       if (r.dyStar || r.dyYin) sc += 0.4;
       if (r.age < 25 && input.birthYear >= 1995) sc -= 1.5;
       if (r.frac < 0.2) sc -= 1.5;
-      sc -= 0.12 * Math.abs(r.age - ctr);
+      if (!(input.opts && input.opts.noAgePenalty)) sc -= 0.12 * Math.abs(r.age - ctr);
       r.score = Math.round(sc * 1000) / 1000;
     });
 
@@ -10044,7 +10056,7 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
     // 流年（立春起止）
     var birthYear = solarUsed.getYear();
     var liunian = [];
-    for (var y = birthYear - 2; y <= birthYear + 42; y++) {
+    for (var y = birthYear - 2; y <= birthYear + 70; y++) {
       var s = lichunOf(Solar, y);
       var e = lichunOf(Solar, y + 1);
       liunian.push({ year: y, gz: BZ.liunianGz(y), start: s, end: e });
@@ -11100,18 +11112,45 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
 
   function conclusionHtml(res, fv) {
     if (!fv.first.length) return '';
+    var gzOf = function (r) { return '<span class="gz">（<span class="v">' + r.gz + '</span>）</span>'; };
     var big = fv.first.map(function (r, i) {
-      return '<span class="cc-yr' + (i === 0 ? ' top' : '') + '">' + r.year + '<span class="gz">（' + r.gz + '）</span></span>';
+      return '<span class="cc-yr' + (i === 0 ? ' top' : '') + '">' + r.year + gzOf(r) + '</span>';
     }).join('');
-    var sec = fv.second.map(function (r) { return '<span class="cc-yr sm">' + r.year + '<span class="gz">（' + r.gz + '）</span></span>'; }).join('');
+    var sec = fv.second.map(function (r) { return '<span class="cc-yr sm">' + r.year + gzOf(r) + '</span>'; }).join('');
     var expired = !fv.future;
+    var thisYear = new Date().getFullYear();
+    var allPast = fv.first.concat(fv.second).every(function (r) { return r.year < thisYear; });
     return '<div class="card cc">' +
       '<div class="cc-k">' + (expired ? '20–35 岁适婚窗口已过 · 窗口内候选（验证用）' : '你的结婚应期 · 结论') + '</div>' +
       '<div class="cc-line"><span class="cc-lab">重点年份</span>' + big + '</div>' +
       (sec ? '<div class="cc-line"><span class="cc-lab">备选年份</span>' + sec + '</div>' : '') +
       '<p class="cc-why">按规则匹配分从高到低排，越靠前依据越足。</p>' +
       (expired ? '<p class="hint">你的 20–35 岁适婚窗口（' + res.window.start.getFullYear() + '–' + res.window.end.getFullYear() + '）已经结束，上面是窗口内的验证候选 —— 想看 35 岁之后的阶段，可以扫页尾二维码咨询。</p>' : '') +
+      (allPast ? nextAfterHtml() : '') +
       '<div class="cc-cta"><a href="#cc-consult" class="cc-act">一对一咨询 ↓</a><a href="#btn-save" class="cc-act">保存结果图片 ↓</a></div>' +
+      '</div>';
+  }
+
+  /* 上面给的年份全都过了（未婚 / 错过）：按同一套规则从今年起往后 12 年重算，只取匹配分最高的 3 个流年 */
+  function nextAfterHtml() {
+    var ch = state.chart;
+    if (!ch) return '';
+    var now = new Date();
+    var start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var end = new Date(start.getTime());
+    end.setFullYear(end.getFullYear() + 12);
+    var nx = null;
+    try {
+      nx = BZ_ANALYSIS.analyseChart(ch, { engineOpts: { window: { start: start, end: end }, noAgePenalty: true } });
+    } catch (e) { console.error(e); }
+    if (!nx || !nx.cand.length) return '';
+    var top = nx.cand.slice(0, 3);
+    return '<div class="cc-next">' +
+      '<div class="cc-next-k">都错过了 / 还没结？往后看这 3 年 →</div>' +
+      '<div class="cc-line">' + top.map(function (r) {
+        return '<span class="cc-yr">' + r.year + '<span class="gz">（<span class="v">' + r.gz + '</span>）</span></span>';
+      }).join('') + '</div>' +
+      '<p class="hint">按同一套规则，从今年起往后 12 年重新筛出的 3 个流年（不受 20–35 岁窗口限制）。</p>' +
       '</div>';
   }
 
