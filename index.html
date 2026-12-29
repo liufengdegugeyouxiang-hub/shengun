@@ -10361,6 +10361,16 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
     hhSel.add(new Option('时', ''));
     for (var h = 0; h < 24; h++) hhSel.add(new Option(pad(h) + ' 时', h));
     for (var mi = 0; mi < 60; mi += 5) mmSel.add(new Option(pad(mi) + ' 分', mi));
+
+    /* 默认值 = 打开页面时那一刻（用户再改成自己的生日） */
+    var now = new Date();
+    DP.y = now.getFullYear();
+    var yb = $('#yearBtn');
+    if (yb) { yb.textContent = DP.y + ' 年'; yb.classList.add('done'); }
+    mSel.value = String(now.getMonth() + 1);
+    dSel.value = String(now.getDate());
+    hhSel.value = String(now.getHours());
+    mmSel.value = String(Math.floor(now.getMinutes() / 5) * 5);
   }
 
   /* ---------- 初始化表单 ---------- */
@@ -11127,8 +11137,6 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
     }).join('');
     var sec = fv.second.map(function (r) { return '<span class="cc-yr sm">' + r.year + '</span>'; }).join('');
     var expired = !fv.future;
-    var thisYear = new Date().getFullYear();
-    var allPast = fv.first.concat(fv.second).every(function (r) { return r.year < thisYear; });
     return '<div class="card cc">' +
       '<div class="cc-k">' + (expired ? '20–35 岁适婚窗口已过 · 窗口内候选（验证用）' : '你的结婚应期 · 结论') + '</div>' +
       '<div class="cc-line"><span class="cc-lab">重点年份</span>' + big + '</div>' +
@@ -11136,7 +11144,7 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
       '<p class="cc-why">按规则匹配分从高到低排，越靠前依据越足。</p>' +
       (expired ? '<p class="hint">你的 20–35 岁适婚窗口（' + res.window.start.getFullYear() + '–' + res.window.end.getFullYear() + '）已经结束，上面是窗口内的验证候选 —— 想看 35 岁之后的阶段，可以扫页尾二维码咨询。</p>' : '') +
       (state.nextMode ? '<p class="hint">按同一套规则，从今年起往后 12 年重新筛出的前 3 个流年。</p>' : '') +
-      (!state.nextMode && allPast ? '<p class="cc-more-row"><a href="#" class="cc-more" data-next="1">以上流年全部错过？请看往后。</a></p>' : '') +
+      (!state.nextMode ? '<p class="cc-more-row"><a href="#" class="cc-more" data-next="1">以上流年全部错过？请看往后。</a></p>' : '') +
       '<div class="cc-cta"><a href="#cc-consult" class="cc-act">一对一咨询 ↓</a><a href="#btn-save" class="cc-act">保存结果图片 ↓</a></div>' +
       '</div>';
   }
