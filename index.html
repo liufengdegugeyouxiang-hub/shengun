@@ -461,7 +461,7 @@ body.is-result .hero #btn-demo { display: none; }
     <p class="hero-trust">免费使用 · 生日只在浏览器本地计算，不上传</p>
     <button type="button" class="linklike" id="btn-demo">先用示例看看结果 →</button>
     <p class="hero-links">
-      <a href="https://xhslink.com/o/4X4fCGmyisI" target="_blank" rel="noopener">我的主页 →</a><br>
+      <a href="https://xhslink.com/o/4X4fCGmyisI" target="_blank" rel="noopener">神棍的主页 →</a><br>
       <a href="https://xhslink.com/o/5gLqdAZIbxj" target="_blank" rel="noopener">第九期：如何知道自己什么时候结婚</a>
     </p>
   </header>
@@ -569,7 +569,7 @@ body.is-result .hero #btn-demo { display: none; }
   <section class="faq">
     <h3>常见问题</h3>
     <details><summary>不知道出生时辰怎么办？</summary><p>填表时把「不知道出生时辰」勾上，会按 12 个时辰各排一版对照，看哪一版的配偶星与应期更贴近你的实际情况。</p></details>
-    <details><summary>为什么给出好几个年份，不是某一年？</summary><p>应期本是一组候选：同一八字的人不会都在同一年结婚。页面按「匹配分」从高到低给出主婚期 3 年、次婚期 3 年，越靠前依据越足；不按年份过滤（往年、未来的候选都在），也可以拿爸妈或已婚朋友的八字来验证。</p></details>
+    <details><summary>为什么给出好几个年份，不是某一年？</summary><p>应期本是一组候选：同一八字的人不会都在同一年结婚。页面按「匹配分」从高到低给出重点年份 3 年、备选年份 3 年，越靠前依据越足；不按年份过滤（往年、未来的候选都在），也可以拿爸妈或已婚朋友的八字来验证。</p></details>
     <details><summary>「匹配分」是概率吗？</summary><p>不是。它是按规则逐条加减出来的依据分（满分约 10 分），只用于同一张盘内部排序，不代表「百分之多少会结婚」。</p></details>
     <details><summary>我的出生信息会被保存吗？</summary><p>不会。排盘与分析全部在你的浏览器本地完成，不上传、不保存，也没有后台数据库。</p></details>
     <details><summary>本页免费吗？</summary><p>免费。页尾的二维码只是可选的一对一咨询 / 小红书入口，不扫码也能看完整结果。</p></details>
@@ -10641,7 +10641,7 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
       '<h2><span class="idx">二</span>不知道时辰 · 十二时辰对照</h2>' +
       '<p class="hint">同一天排 12 个时辰（子时按 00:30 计）。请命主回忆大致时段（天刚亮 / 午饭前后 / 傍晚…），或点一行看该时辰的完整分析与四柱确认。</p>' +
       '<div class="tbl-wrap"><table class="tbl compare-table"><thead><tr>' +
-      '<th>时辰</th><th>时柱</th><th>配偶星</th><th>主婚期（前 3）</th>' +
+      '<th>时辰</th><th>时柱</th><th>配偶星</th><th>重点年份（前 3）</th>' +
       '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
       '<p class="hint" style="margin-top:10px">只知日期不知时辰时，日柱不变、时柱有 12 种可能，配偶星与应期都会受影响。若刚好落在时辰交界（如 10:55、16:05），两种时柱都要对。</p>' +
       '<div class="btn-row"><button class="btn ghost small" id="btn-hour-back">返回修改</button></div>' +
@@ -11079,7 +11079,7 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
     return '<p class="reason">' + parts.join('<br>') + '</p>';
   }
 
-  /* 不做年份过滤：主婚期 / 次婚期 = 匹配分前 6（客户常拿爸妈 / 已婚朋友的八字来验证） */
+  /* 不做年份过滤：重点年份 / 备选年份 = 匹配分前 6（客户常拿爸妈 / 已婚朋友的八字来验证） */
   function futureView(res) {
     return { first: res.first, second: res.second, past: [], future: true, cy: new Date().getFullYear() };
   }
@@ -11093,8 +11093,8 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
     var expired = !fv.future;
     return '<div class="card cc">' +
       '<div class="cc-k">' + (expired ? '20–35 岁适婚窗口已过 · 窗口内候选（验证用）' : '你的结婚应期 · 结论') + '</div>' +
-      '<div class="cc-line"><span class="cc-lab">主婚期</span>' + big + '</div>' +
-      (sec ? '<div class="cc-line"><span class="cc-lab">次婚期</span>' + sec + '</div>' : '') +
+      '<div class="cc-line"><span class="cc-lab">重点年份</span>' + big + '</div>' +
+      (sec ? '<div class="cc-line"><span class="cc-lab">备选年份</span>' + sec + '</div>' : '') +
       '<p class="cc-why">' + esc(res.yy) + '，配偶星取 <b>' + res.star + '</b>。按规则匹配分从高到低排，越靠前依据越足。</p>' +
       (expired ? '<p class="hint">你的 20–35 岁适婚窗口（' + res.window.start.getFullYear() + '–' + res.window.end.getFullYear() + '）已经结束，上面是窗口内的验证候选 —— 想看 35 岁之后的阶段，可以扫页尾二维码咨询。</p>' : '') +
       '<div class="cc-cta"><a href="#cc-consult" class="cc-act">一对一咨询 ↓</a><a href="#btn-save" class="cc-act">保存结果图片 ↓</a></div>' +
@@ -11141,9 +11141,9 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
     if (!res.cand.length) {
       h.push('<div class="card"><h2>结果</h2><p class="reason">按现行口径，这个八字在 ' + res.window.startAge + '–35 岁窗口内没有筛出合格流年。可能是时辰有误、取星有争议，或此盘结婚较晚/不在本方法覆盖内 —— 建议人工复核。</p></div>');
     } else {
-      h.push(tierHtml(res, 'tier-1', '主婚期', 'b1', fv.first));
-      if (fv.second.length) h.push(tierHtml(res, 'tier-2', '次婚期', 'b2', fv.second));
-      h.push('<p class="hint" style="margin:8px 4px 0">应期本是一组候选年：同一八字的人不会都在同一年结婚；越靠前越优先，主婚期不一定命中，次婚期是同一组候选的延续。未按年份过滤 —— 也可以拿爸妈或已婚朋友的八字来验一验。</p>' +
+      h.push(tierHtml(res, 'tier-1', '重点年份', 'b1', fv.first));
+      if (fv.second.length) h.push(tierHtml(res, 'tier-2', '备选年份', 'b2', fv.second));
+      h.push('<p class="hint" style="margin:8px 4px 0">应期本是一组候选年：同一八字的人不会都在同一年结婚；越靠前越优先，重点年份不一定命中，备选年份是同一组候选的延续。未按年份过滤 —— 也可以拿爸妈或已婚朋友的八字来验一验。</p>' +
         '<p class="hint" style="margin:4px 4px 0">「匹配分」是按规则加减出的依据分（满分约 10 分），只用于本盘内部排序，<b>不是概率</b>。</p>');
     }
 
@@ -11207,7 +11207,7 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
       '公历 ' + ch.solarText + ' · ' + ch.lunarText + '\n' +
       '日主 ' + res.dm + res.me + '，印 ' + res.yin + '，阴阳：' + res.yy + '\n' +
       '配偶星：' + res.star + '（' + res.starCands[0].shishen + '）\n\n' +
-      '主婚期：\n' + line(v.first) + '\n\n次婚期：\n' + line(v.second) + '\n' +
+      '重点年份：\n' + line(v.first) + '\n\n备选年份：\n' + line(v.second) + '\n' +
       '\n（传统命理推演，仅供参考）';
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(t).then(function () { toast('已复制到剪贴板'); });
@@ -11251,9 +11251,9 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
         v.first.slice(0, 2).map(function (r) { return r.year; }).join('–') + '，你的呢？</div>';
     }
     h += '<div style="margin-top:20px;">';
-    h += '<div style="font-family:\'Songti SC\',serif;font-size:20px;font-weight:700;letter-spacing:2px;color:#7c241c;">主婚期</div>';
+    h += '<div style="font-family:\'Songti SC\',serif;font-size:20px;font-weight:700;letter-spacing:2px;color:#7c241c;">重点年份</div>';
     h += v.first.map(function (r, i) { return row(r, i + 1); }).join('');
-    h += '<div style="font-family:\'Songti SC\',serif;font-size:20px;font-weight:700;letter-spacing:2px;color:#7c241c;margin-top:16px;">次婚期</div>';
+    h += '<div style="font-family:\'Songti SC\',serif;font-size:20px;font-weight:700;letter-spacing:2px;color:#7c241c;margin-top:16px;">备选年份</div>';
     h += v.second.map(function (r, i) { return row(r, i + 1); }).join('');
     h += '</div>';
     var q1 = window.SHENGUN_QR || '', q2 = window.SHENGUN_QR2 || '', qs = window.SHENGUN_SITE_QR || '';
