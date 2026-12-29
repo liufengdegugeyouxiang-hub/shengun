@@ -441,6 +441,9 @@ body.is-result .hero .hero-sub,
 body.is-result .hero .hero-trust,
 body.is-result .hero #btn-demo { display: none; }
 
+/* 排盘有误 → 回首页重排 */
+.reform-link { color: var(--accent-2); text-decoration: underline; }
+
 </style>
 </head>
 <body>
@@ -10377,6 +10380,7 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
       var tb = e.target.closest('#chartTabs button');
       if (tb && tb.dataset.tab) { setChartTab(tb.dataset.tab); return; }
       if (e.target.closest('#btn-save-chart')) { saveChartImage(); return; }
+      if (e.target.closest('[data-reform]')) { e.preventDefault(); show('step1'); return; }
       var ch = state.chart; if (!ch) return;
       var dyEl = e.target.closest('[data-dy]');
       if (dyEl) {
@@ -10941,7 +10945,8 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
       '<div class="qtab" data-tab="info">' + infoHtml + '</div>' +
       '<div class="qtab" data-tab="basic">' + basicHtml + '</div>' +
       '<div class="qtab" data-tab="pro">' + proHtml + '</div>' +
-      '<div class="btn-row"><button class="btn ghost small" id="btn-save-chart" type="button">保存排盘图片</button></div>';
+      '<div class="btn-row"><button class="btn ghost small" id="btn-save-chart" type="button">保存排盘图片</button></div>' +
+      '<p class="hint" style="text-align:center;margin-top:6px"><a href="#" class="reform-link" data-reform="1">排盘有误？点击这里重新排盘</a></p>';
   }
 
   function setChartTab(tab) {
