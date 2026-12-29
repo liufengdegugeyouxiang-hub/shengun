@@ -11449,7 +11449,10 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
       .then(function (x) {
         if (!x.ok) throw new Error((x.j && x.j.error) || 'fail');
         toast(isFb ? '收到！谢谢你的反馈，会用来校正算法' : '谢谢你的评价！');
-        if (!isFb) { setTimeout(loadReviews, 1200); }
+        if (!isFb) {
+          prependReview({ star: payload.star, msg: payload.msg, ts: new Date().toISOString() });
+          setTimeout(loadReviews, 8000);
+        }
         closeFb();
       })
       .catch(function () {
@@ -11459,6 +11462,21 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
   }
 
   /* 页面底部「大家怎么说」：读最近 60 条公开评价 */
+  function rvHtml(rv) {
+    var st = Math.max(1, Math.min(5, rv.star | 0));
+    var stars = '★★★★★'.slice(0, st) + '☆☆☆☆☆'.slice(0, 5 - st);
+    var d = (rv.ts || '').slice(0, 10);
+    return '<div class="rv"><span class="rv-stars">' + stars + '</span>' +
+      (rv.msg ? '<span class="rv-msg">' + esc(rv.msg) + '</span>' : '') +
+      '<span class="rv-date">' + d + '</span></div>';
+  }
+
+  function prependReview(rv) {
+    var box = $('#reviewsList'); if (!box) return;
+    var hint = box.querySelector('.hint'); if (hint) box.innerHTML = '';
+    box.insertAdjacentHTML('afterbegin', rvHtml(rv));
+  }
+
   function loadReviews() {
     var box = $('#reviewsList'); if (!box) return;
     fetch(API_BASE + '/api/reviews', { cache: 'no-store' })
@@ -11466,14 +11484,7 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
       .then(function (j) {
         var list = (j && j.reviews) || [];
         if (!list.length) { box.innerHTML = '<p class="hint">还没有评价 —— 排完盘后来给个分吧～</p>'; return; }
-        box.innerHTML = list.map(function (rv) {
-          var st = Math.max(1, Math.min(5, rv.star | 0));
-          var stars = '★★★★★'.slice(0, st) + '☆☆☆☆☆'.slice(0, 5 - st);
-          var d = (rv.ts || '').slice(0, 10);
-          return '<div class="rv"><span class="rv-stars">' + stars + '</span>' +
-            (rv.msg ? '<span class="rv-msg">' + esc(rv.msg) + '</span>' : '') +
-            '<span class="rv-date">' + d + '</span></div>';
-        }).join('');
+        box.innerHTML = list.map(rvHtml).join('');
       })
       .catch(function () { box.innerHTML = '<p class="hint">评价暂时加载不出来…</p>'; });
   }
