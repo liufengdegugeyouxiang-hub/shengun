@@ -435,6 +435,12 @@ details.past summary { font-size: 12.5px; color: var(--muted); cursor: pointer; 
 /* 主页卡：小红书火热博主链接 */
 .hero-xhs-link { color: var(--accent-2); text-decoration: none; border-bottom: 1px solid rgba(165,52,42,.3); }
 
+/* 结果页首屏精简：只留主页卡 + 两个链接 */
+body.is-result .hero h1,
+body.is-result .hero .hero-sub,
+body.is-result .hero .hero-trust,
+body.is-result .hero #btn-demo { display: none; }
+
 </style>
 </head>
 <body>
@@ -10424,6 +10430,7 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
     ['step1', 'step3', 'step-hour'].forEach(function (x) {
       $('#' + x).classList.toggle('active', x === id);
     });
+    document.body.classList.toggle('is-result', id === 'step3');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
