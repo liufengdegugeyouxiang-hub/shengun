@@ -9835,12 +9835,31 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
     var homeCands = cands.filter(function (x) { return x.home; });
     var homeStrong = cands.filter(function (x) { return x.homeStrong; });
     var pool = cands;
-    if (homeStrong.length) {
+    // 校订（2026-12-30，案例29 老师口径）：失衡盘，家里财官只在藏干（无透干 / 本气），
+    // 家外另有同侧（所需之气）的明字财官（女命官杀 / 男命财）→ 取家外明字。
+    var homeMing = homeCands.filter(function (x) { return x.ps.some(function (p) { return p.kind === 'gan' || p.benqi; }); });
+    var outMing = cands.filter(function (x) {
+      var sexMatch = (sex === '女' && x.isGuan) || (sex === '男' && x.isCai);
+      return !x.home && x.qi === needed && sexMatch && x.ps.some(function (p) { return p.kind === 'gan' || p.benqi; });
+    });
+    if (!isBalanced && homeCands.length && !homeMing.length && outMing.length) {
+      pool = outMing;
+      pool.forEach(function (x) { x.mingNote = '失衡取家外明字' + (sex === '女' ? '官杀' : '财') + '：家里同类只在藏干，家外有原局明字'; });
+    } else if (homeStrong.length) {
       pool = homeCands;
     } else if (homeCands.length) {
       // 家里只有非库余气藏干（不明显）→ 家外明透、合日主或补寒暖的财官可优先（校订）
       var outStrong = cands.filter(function (x) { return x.outTou && (x.he || (hallAllYang && x.qi === -1) || (hallAllYin && x.qi === 1)); });
-      pool = outStrong.length ? cands : homeCands;
+      if (outStrong.length) {
+        pool = cands;
+      } else {
+        // 家里只剩非库余气 / 库藏（没明字）：若都属「非库余气 + 根被冲穿刑」→ 不锁池，家外候选一起比（2026-12-30，案例26）
+        var homeMid = homeCands.filter(function (x) {
+          var minor = x.ps.every(function (p) { return p.kind === 'zhi' && !p.benqi && BZ.KU.indexOf(br[p.pillar]) < 0; });
+          return !(minor && x.rootDmg);
+        });
+        pool = homeMid.length ? homeMid : cands;
+      }
     }
 
     // 干性相反：家里财官中只有一个与日主干性相反时，优先该字
@@ -9873,13 +9892,14 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
       if (hallAllYang && x.qi === -1) { sc += 0.3; notes.push('家里偏热，取金水'); }
       if (hallAllYin && x.qi === 1) { sc += 0.3; notes.push('家里偏寒，取木火'); }
       if (isBalanced) {
-        if (sex === '女' && x.isGuan) { sc += 0.5; notes.push('女命取官杀'); }
-        if (sex === '男' && x.isCai) { sc += 0.5; notes.push('男命取财'); }
+        if (sex === '女' && x.isGuan) { sc += 1.5; notes.push('女命取官杀'); }
+        if (sex === '男' && x.isCai) { sc += 1.5; notes.push('男命取财'); }
       }
       var minorOnly = x.ps.every(function (p) { return p.kind === 'zhi' && !p.benqi && BZ.KU.indexOf(br[p.pillar]) < 0; });
       if (minorOnly) { sc -= 0.15; notes.push('只藏非库支余气，不明显'); }
       if (x.rootOk) { sc += 0.15; notes.push('有根未伤'); }
       if (x.rootDmg) { sc -= 0.2; notes.push('根被冲穿刑'); }
+      if (x.mingNote) notes.push(x.mingNote);
       x.score = Math.round(sc * 100) / 100;
       x.notes = notes;
     });
