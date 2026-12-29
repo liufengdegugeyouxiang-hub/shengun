@@ -444,6 +444,15 @@ body.is-result .hero #btn-demo { display: none; }
 /* 排盘有误 → 回首页重排 */
 .reform-link { color: var(--accent-2); text-decoration: underline; }
 
+/* 结论卡年份后带流年干支：2025（乙巳） */
+.cc-yr { font-size: clamp(17px, 5.6vw, 24px); }
+.cc-yr.sm { font-size: clamp(15px, 5vw, 21px); }
+.cc-yr .gz { font-size: 0.58em; font-weight: 600; color: var(--ink-2); letter-spacing: 0; }
+
+/* 带干支后三格一行会顶到边：字号再收一点 */
+.cc-yr { font-size: clamp(15px, 5vw, 22px); }
+.cc-yr.sm { font-size: clamp(13px, 4.4vw, 19px); }
+
 </style>
 </head>
 <body>
@@ -11092,15 +11101,15 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
   function conclusionHtml(res, fv) {
     if (!fv.first.length) return '';
     var big = fv.first.map(function (r, i) {
-      return '<span class="cc-yr' + (i === 0 ? ' top' : '') + '">' + r.year + '</span>';
+      return '<span class="cc-yr' + (i === 0 ? ' top' : '') + '">' + r.year + '<span class="gz">（' + r.gz + '）</span></span>';
     }).join('');
-    var sec = fv.second.map(function (r) { return '<span class="cc-yr sm">' + r.year + '</span>'; }).join('');
+    var sec = fv.second.map(function (r) { return '<span class="cc-yr sm">' + r.year + '<span class="gz">（' + r.gz + '）</span></span>'; }).join('');
     var expired = !fv.future;
     return '<div class="card cc">' +
       '<div class="cc-k">' + (expired ? '20–35 岁适婚窗口已过 · 窗口内候选（验证用）' : '你的结婚应期 · 结论') + '</div>' +
       '<div class="cc-line"><span class="cc-lab">重点年份</span>' + big + '</div>' +
       (sec ? '<div class="cc-line"><span class="cc-lab">备选年份</span>' + sec + '</div>' : '') +
-      '<p class="cc-why">' + esc(res.yy) + '，配偶星取 <b>' + res.star + '</b>。按规则匹配分从高到低排，越靠前依据越足。</p>' +
+      '<p class="cc-why">按规则匹配分从高到低排，越靠前依据越足。</p>' +
       (expired ? '<p class="hint">你的 20–35 岁适婚窗口（' + res.window.start.getFullYear() + '–' + res.window.end.getFullYear() + '）已经结束，上面是窗口内的验证候选 —— 想看 35 岁之后的阶段，可以扫页尾二维码咨询。</p>' : '') +
       '<div class="cc-cta"><a href="#cc-consult" class="cc-act">一对一咨询 ↓</a><a href="#btn-save" class="cc-act">保存结果图片 ↓</a></div>' +
       '</div>';
