@@ -501,6 +501,15 @@ body.is-result .hero #btn-demo { display: none; }
 /* 结论卡 v2 微调：标签不换行 */
 .card.cc .cc-lab { width: auto; white-space: nowrap; flex: none; }
 
+/* 查看完整排盘：做得更显眼（按钮感） */
+.chart-fold { border: 1.5px solid rgba(165,52,42,.45); background: #fffaf2; box-shadow: 0 4px 12px rgba(165,52,42,.08); padding: 2px 12px 10px; }
+.chart-fold summary { font-size: 15.5px; font-weight: 700; color: var(--accent-2); padding: 11px 0; list-style: none; cursor: pointer; letter-spacing: .5px; }
+.chart-fold summary::-webkit-details-marker { display: none; }
+.chart-fold summary .cf-sub { font-size: 12px; font-weight: 400; color: var(--muted); }
+.chart-fold summary::after { content: " ▾ 点开"; font-size: 12.5px; font-weight: 400; color: var(--accent-2); }
+.chart-fold[open] summary::after { content: " ▴ 收起"; }
+.chart-fold[open] summary { padding-bottom: 4px; }
+
 </style>
 </head>
 <body>
@@ -11248,7 +11257,7 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
 
     h.push(conclusionHtml(res, fv));
 
-    h.push('<details class="chart-fold"><summary>查看完整排盘（基本信息 · 基本排盘 · 专业细盘）</summary>' +
+    h.push('<details class="chart-fold"><summary>🔍 查看完整排盘</summary>' +
       chartTabsHtml(ch) + '</details>');
 
     h.push('<div class="card"><h2><span class="idx">1</span>判断阴阳是否平衡</h2>' +
@@ -11263,7 +11272,6 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
       '<p class="reason">' + esc(res.starReason) + '</p>' + starCandHtml(res) + '</div>');
 
     h.push('<div class="card"><h2><span class="idx">3</span>是否有特殊情况</h2>' +
-      '<p class="reason">印（正偏都算，四库藏干、长生、本气）：<b>' + res.yin + '</b></p>' +
       specialHtml(res) + '</div>');
 
     h.push('<div class="hr"></div>');
@@ -11273,8 +11281,7 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
     } else {
       h.push(tierHtml(res, 'tier-1', '重点年份', 'b1', fv.first));
       if (fv.second.length) h.push(tierHtml(res, 'tier-2', '备选年份', 'b2', fv.second));
-      h.push('<p class="hint" style="margin:8px 4px 0">应期本是一组候选年：同一八字的人不会都在同一年结婚；越靠前越优先，重点年份不一定命中，备选年份是同一组候选的延续。未按年份过滤 —— 也可以拿爸妈或已婚朋友的八字来验一验。</p>' +
-        '<p class="hint" style="margin:4px 4px 0">排序 = 婚龄先验（越贴近 25–30 岁越靠前）+ 命理依据分；「匹配分」只用于本盘内部排序，<b>不是概率</b>。</p>');
+      h.push('<p class="hint" style="margin:8px 4px 0">应期本是一组候选年：同一八字的人不会都在同一年结婚；越靠前越优先，重点年份不一定命中，备选年份是同一组候选的延续。也可以拿爸妈或已婚朋友的八字来验一验。</p>');
     }
 
     h.push(consultHtml());
