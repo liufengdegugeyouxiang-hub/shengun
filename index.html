@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>神棍 · 结婚应期</title>
-<meta name="description" content="输入出生信息，自动排盘、确认八字，给出结婚应期的候选年份。免费，浏览器本地计算，不上传生日。">
-<meta property="og:title" content="神棍 · 结婚应期">
-<meta property="og:description" content="输入出生信息 → 排出四柱 → 看你的结婚应期候选年份。免费，本地计算不上传。">
+<title>你大概哪一年结婚？｜神棍 · 结婚应期</title>
+<meta name="description" content="输入出生信息，免费看你大概哪一年结婚：给出重点 3 年 + 备选 3 年候选。浏览器本地排盘，不上传生日。">
+<meta property="og:title" content="你大概哪一年结婚？｜神棍 · 结婚应期">
+<meta property="og:description" content="输入出生信息，免费看你的结婚应期候选年份：重点 3 年 + 备选 3 年。本地计算不上传。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://shengun.net/">
+<link rel="canonical" href="https://shengun.net/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23a5342a'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23fff5ea' font-family='serif'%3E神%3C/text%3E%3C/svg%3E">
 <style>
 :root {
@@ -519,6 +520,32 @@ body.is-result .hero #btn-demo { display: none; }
 /* 结论卡：备选年份也有颜色（浅红底 + 红字，与重点区分） */
 .card.cc .cc-yr.sm { background: #f7e3d3; border: 1px solid rgba(165,52,42,.35); color: var(--accent-2); }
 
+/* ===== v2：首屏 / 结果页 CTA / 验证表单 ===== */
+.xhs-strip { margin: 18px 2px 0; text-align: center; }
+.xhs-strip-h { font-size: 12.5px; color: var(--muted); letter-spacing: 1px; }
+.xhs-strip a { display: block; margin-top: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,253,248,.65); font-size: 14px; color: var(--accent-2); text-decoration: none; }
+.xhs-strip a.xhs-strip-2 { margin-top: 4px; padding: 5px 12px; border-color: transparent; background: transparent; border-bottom: 1px solid rgba(165,52,42,.3); border-radius: 0; font-size: 13.5px; }
+body.is-result .xhs-strip { display: none; }
+
+.cc-tip { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); }
+.card.cc .btn.cc-save { margin-top: 12px; height: 48px; font-size: 16px; letter-spacing: 1.5px; }
+.cc-cta2 { display: flex; gap: 8px; margin-top: 8px; }
+.cc-cta2 .cc-act { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; padding: 9px 2px; border: 1px solid var(--line); border-radius: 9px; color: var(--accent-2); text-decoration: none; background: #fff; }
+.cc-cta2 .cc-act-main { background: #fff7ea; border-color: rgba(165,52,42,.45); font-weight: 600; }
+@media (max-width: 400px) { .cc-cta2 { flex-direction: column; } }
+
+.fb-lead { font-size: 13px; color: var(--ink-2); margin: 2px 0 8px; line-height: 1.6; }
+.fb-lab { display: block; font-size: 13px; color: var(--muted); margin-top: 8px; }
+.fb-hit { min-height: 20px; font-size: 13px; margin: 6px 0 2px; }
+.fb-hit.ok { color: var(--good); }
+.fb-hit.miss { color: #a15b1d; }
+.fb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; margin-top: 6px; }
+.fb-grid label { font-size: 12.5px; color: var(--muted); }
+.fb-grid .fb-in { margin-top: 2px; }
+.fb-consent { align-items: flex-start; font-size: 13px; margin-top: 12px; }
+.fb-consent input { margin-top: 4px; flex: none; }
+.share-tip { font-size: 11.5px; }
+
 </style>
 </head>
 <body>
@@ -534,14 +561,10 @@ body.is-result .hero #btn-demo { display: none; }
         </div>
       </div>
     </div>
-    <h1>结婚应期</h1>
-    <p class="hero-sub">输入出生信息 → 排出四柱 → 看你的结婚应期候选年份</p>
-    <p class="hero-trust">免费使用 · 生日只在浏览器本地计算，不上传</p>
+    <h1>你大概哪一年结婚？</h1>
+    <p class="hero-sub">填入出生信息，30 秒看你的结婚应期候选年份</p>
+    <p class="hero-trust">免费 · 重点 3 年 + 备选 3 年 · 生日只在浏览器本地计算，不上传</p>
     <button type="button" class="linklike" id="btn-demo">先用示例看看结果 →</button>
-    <p class="hero-links">
-      <a href="https://xhslink.com/o/4X4fCGmyisI" target="_blank" rel="noopener">神棍的主页 →</a>
-      <a href="https://xhslink.com/o/5gLqdAZIbxj" target="_blank" rel="noopener">第九期：如何知道自己什么时候结婚</a>
-    </p>
   </header>
 
   <!-- ============ 1 输入 ============ -->
@@ -629,11 +652,17 @@ body.is-result .hero #btn-demo { display: none; }
     </div>
   </section>
 
+  <!-- 表单之后再去小红书：不抢「填表 → 看结果」这个主任务 -->
+  <div class="xhs-strip">
+    <div class="xhs-strip-h">还没准备好？先去小红书逛逛</div>
+    <a href="https://xhslink.com/o/4X4fCGmyisI" target="_blank" rel="noopener">神棍的小红书主页 · 看往期 →</a>
+    <a class="xhs-strip-2" href="https://xhslink.com/o/5gLqdAZIbxj" target="_blank" rel="noopener">第九期：如何知道自己什么时候结婚 →</a>
+  </div>
+
   <!-- ============ 3 结果 ============ -->
   <section id="step3" class="step">
     <div id="result-body"></div>
-    <button class="btn" id="btn-save" type="button">保存结果图片</button>
-    <div class="btn-row">
+    <div class="btn-row result-foot">
       <button class="btn ghost small" id="btn-restart" type="button">换一个八字</button>
       <button class="btn ghost small" id="btn-copy" type="button">复制结果</button>
     </div>
@@ -650,17 +679,18 @@ body.is-result .hero #btn-demo { display: none; }
     <details><summary>为什么给出好几个年份，不是某一年？</summary><p>应期本是一组候选：同一八字的人不会都在同一年结婚。页面按「匹配分」从高到低给出重点年份 3 年、备选年份 3 年，越靠前依据越足；不按年份过滤（往年、未来的候选都在），也可以拿爸妈或已婚朋友的八字来验证。</p></details>
     <details><summary>「匹配分」是概率吗？</summary><p>不是。它是「婚龄先验 + 命理依据」的综合分，只用于同一张盘内部排序，不代表「百分之多少会结婚」。</p></details>
     <details><summary>我的出生信息会被保存吗？</summary><p>排盘与分析全部在你的浏览器本地完成，平时不上传、不保存。只有你<b>主动点「提交反馈 / 提交评价」</b>时，才会把对应的内容（八字 + 实际年份，或星级 + 文字）发到服务器；反馈不公开，评价匿名展示。</p></details>
+    <details><summary>测完之后，怎么帮神棍变得更准？</summary><p>结果页点「我已结婚 · 回来验证」，填一下实际结婚年份，再补几个选填信息就行。你的真实年份会用来校正算法；默认不公开，勾选「同意匿名展示」才可能作为匿名案例出现。</p></details>
     <details><summary>本页免费吗？</summary><p>免费。页尾的二维码只是可选的一对一咨询 / 小红书入口，不扫码也能看完整结果。</p></details>
   </section>
 
-  <section class="reviews" id="reviewsSec">
+  <section class="reviews" id="reviewsSec" style="display:none">
     <h3>大家怎么说</h3>
-    <div id="reviewsList"><p class="hint">评价加载中…</p></div>
+    <div id="reviewsList"></div>
   </section>
 
   <div class="footnote" style="text-align:center;margin-top:26px">
     传统命理文化推演 · 仅供参考 · 不做寿命、重病、灾祸预测<br>
-    v1.0 · 2026-12-29 · 本地计算，不存数据
+    v2.0 · 2026-12-30 · 本地计算，不存数据 · <a href="v1.html" style="color:var(--muted);text-decoration:underline">旧版 v1</a>
   </div>
 
   <!-- 离屏：结果分享图 -->
@@ -676,12 +706,13 @@ body.is-result .hero #btn-demo { display: none; }
 
   <div id="shareModal" class="modal" style="display:none">
     <div class="modal-box">
-      <div class="modal-title">长按图片保存到相册，或点「下载图片」</div>
+      <div class="modal-title">3:4 竖版结果图 · 长按图片保存，或点「下载图片」<br><span class="share-tip">保存后可以发小红书，@我当神棍这些年</span></div>
       <img id="shareImg" alt="结果图片">
       <div class="btn-row">
         <button class="btn ghost small" id="shareClose" type="button">关闭</button>
         <a class="btn small" id="shareDownload" download="神棍-结婚应期.png">下载图片</a>
       </div>
+      <button class="btn ghost small" id="shareVerify" type="button">我已经结婚了 · 回来验证 →</button>
     </div>
   </div>
 </div>
@@ -10483,8 +10514,8 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
     $('#btn-paipan').addEventListener('click', onPaipan);
     $('#btn-restart').addEventListener('click', function () { show('step1'); });
     $('#btn-copy').addEventListener('click', copyResult);
-    $('#btn-save').addEventListener('click', saveResultImage);
     $('#shareClose').addEventListener('click', closeShareModal);
+    $('#shareVerify').addEventListener('click', function () { closeShareModal(); openFb('year'); });
     $('#fbModal').addEventListener('click', function (e) {
       if (e.target === this || e.target.closest('#fbClose')) { closeFb(); return; }
       var st = e.target.closest('.fb-star');
@@ -10492,11 +10523,15 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
       if (e.target.closest('#fbCopy')) fbCopy();
       if (e.target.closest('#fbSend')) fbSend();
     });
+    $('#fbModal').addEventListener('input', function (e) {
+      if (e.target.id === 'fbYear') updateFbHit();
+    });
     $('#btn-demo').addEventListener('click', fillDemo);
     /* 结果页：排盘 tab 切换 / 专业细盘点大运流年 / 保存排盘图片 */
     $('#result-body').addEventListener('click', function (e) {
       var tb = e.target.closest('#chartTabs button');
       if (tb && tb.dataset.tab) { setChartTab(tb.dataset.tab); return; }
+      if (e.target.closest('#btn-save') || e.target.closest('[data-save-img]')) { e.preventDefault(); saveResultImage(); return; }
       if (e.target.closest('#btn-save-chart')) { saveChartImage(); return; }
       if (e.target.closest('[data-reform]')) { e.preventDefault(); show('step1'); return; }
       if (e.target.closest('[data-next]')) { e.preventDefault(); showNextYears(); return; }
@@ -11232,11 +11267,16 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
       '<div class="cc-k">' + (expired ? '20–35 岁适婚窗口已过 · 窗口内候选（验证用）' : '你的结婚应期 · 结论') + '</div>' +
       '<div class="cc-line"><span class="cc-lab">重点年份</span>' + big + '</div>' +
       (sec ? '<div class="cc-line"><span class="cc-lab">备选年份</span>' + sec + '</div>' : '') +
+      '<p class="cc-tip">' + (state.nextMode ? '按同一套规则往后排 · 越靠前越优先' : '重点 3 年 + 备选 3 年，按匹配分排序 · 应期是一组候选，不是某一年注定。') + '</p>' +
       (expired ? '<p class="hint">你的 20–35 岁适婚窗口（' + res.window.start.getFullYear() + '–' + res.window.end.getFullYear() + '）已经结束，上面是窗口内的验证候选 —— 想看 35 岁之后的阶段，可以扫页尾二维码咨询。</p>' : '') +
       (state.nextMode ? '<p class="hint">按同一套规则，从今年起往后 12 年重新筛出的前 3 个流年。</p>' : '') +
-      (!state.nextMode ? '<p class="cc-more-row"><a href="#" class="cc-more" data-next="1">以上流年全部错过？请看往后。</a></p>' : '') +
-      '<p class="cc-fb-row"><a href="#" class="cc-fb" data-fb="year">📮 反馈：实际哪年结的婚？</a><span class="cc-fb-sep">|</span><a href="#" class="cc-fb" data-fb="star">⭐ 给网站打个分</a></p>' +
-      '<div class="cc-cta"><a href="#cc-consult" class="cc-act">一对一咨询 ↓</a><a href="#btn-save" class="cc-act">保存结果图片 ↓</a></div>' +
+      (!state.nextMode ? '<p class="cc-more-row"><a href="#" class="cc-more" data-next="1">以上流年全部错过？看往后 12 年 →</a></p>' : '') +
+      '<button class="btn cc-save" id="btn-save" type="button">保存我的结婚应期图</button>' +
+      '<div class="cc-cta2">' +
+        '<a href="#" class="cc-act cc-act-main" data-fb="year">我已结婚 · 回来验证 →</a>' +
+        '<a href="https://xhslink.com/o/4X4fCGmyisI" class="cc-act" target="_blank" rel="noopener">回小红书看案例 →</a>' +
+      '</div>' +
+      '<p class="cc-fb-row"><a href="#" class="cc-fb" data-fb="star">网站好用吗？给个分</a><span class="cc-fb-sep">·</span><a href="#cc-consult" class="cc-fb">想要更细的解读 →</a></p>' +
       '</div>';
   }
 
@@ -11305,6 +11345,7 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
     h.push(consultHtml());
 
     h.push('<p class="footnote">' + disclaimer() + '</p>');
+    h.push('<p class="hint" style="text-align:center;margin-top:14px"><a href="#" class="cc-more" data-save-img="1">↑ 保存这份结果图</a></p>');
 
     $('#result-body').innerHTML = h.join('');
     state.res = res;
@@ -11384,13 +11425,23 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
     if (!state.fbStar) state.fbStar = 5;
     var h = '';
     if (kind === 'year') {
-      h += '<div class="modal-title">反馈：实际哪年结的婚？</div>' +
+      h += '<div class="modal-title">回来验证：你实际哪年结的婚？</div>' +
+        '<p class="fb-lead">这一步比打分更有用 —— 用真实结果来校正这套算法。</p>' +
         '<p class="fb-line">你的八字：<b>' + ch.pillars.join(' ') + '</b>（' + ch.birthYear + ' 年 · ' + ch.sex + '）</p>' +
         '<p class="fb-line">页面给的：重点年份 ' + fy + (sy ? '；备选年份 ' + sy : '') + '</p>' +
-        '<p class="fb-line">实际结婚年份：<input id="fbYear" class="fb-in" type="number" inputmode="numeric" placeholder="如 2014"></p>' +
+        '<label class="fb-lab" for="fbYear">实际结婚年份（必填）</label>' +
+        '<input id="fbYear" class="fb-in" type="number" inputmode="numeric" placeholder="如 2014">' +
+        '<div id="fbHit" class="fb-hit"></div>' +
+        '<div class="fb-grid">' +
+          '<label>领证年份（选填）<input id="fbReg" class="fb-in" type="number" inputmode="numeric" placeholder="如 2014"></label>' +
+          '<label>认识伴侣年份（选填）<input id="fbMeet" class="fb-in" type="number" inputmode="numeric" placeholder="如 2011"></label>' +
+          '<label>结婚时年龄（选填）<input id="fbAge" class="fb-in" type="number" inputmode="numeric" placeholder="如 29"></label>' +
+          '<label>是否异地（选填）<select id="fbRemote" class="fb-in"><option value="">未填</option><option value="是">是</option><option value="否">否</option></select></label>' +
+        '</div>' +
         '<p class="fb-line">备注（选填）：<input id="fbNote" class="fb-in" type="text" placeholder="如：2014 年办酒；或没在这几年"></p>' +
-        '<div class="btn-row"><button class="btn small" id="fbSend" type="button">提交</button></div>' +
-        '<p class="hint">提交后神棍能看到你的八字和年份（用于校正算法，<b>不公开</b>）。</p>' +
+        '<label class="check fb-consent"><input type="checkbox" id="fbAgree"> 同意把我的结果匿名展示（不显示名字），给后来的人做个参考</label>' +
+        '<div class="btn-row"><button class="btn small" id="fbSend" type="button">提交验证</button></div>' +
+        '<p class="hint">提交后神棍能看到你的八字、候选年份和验证信息，用来校正算法；默认不公开，只有勾选同意才会匿名展示。</p>' +
         '<div class="btn-row"><button class="btn ghost small" id="fbCopy" type="button">或复制内容私信神棍</button></div>';
     } else {
       h += '<div class="modal-title">给网站打个分</div>' +
@@ -11407,12 +11458,47 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
     $('#fbModal').style.display = 'block';
     document.body.style.overflow = 'hidden';
     paintStars();
+    if (kind === 'year') updateFbHit();
   }
 
   function paintStars() {
     Array.prototype.forEach.call(document.querySelectorAll('#fbStars .fb-star'), function (b) {
       b.classList.toggle('on', +b.dataset.star <= (state.fbStar || 5));
     });
+  }
+
+  function updateFbHit() {
+    var el = $('#fbYear'), box = $('#fbHit');
+    if (!el || !box || !state.res) return;
+    var y = parseInt(el.value, 10);
+    box.textContent = '';
+    box.className = 'fb-hit';
+    if (!y) return;
+    var v = state.view || { first: state.res.first, second: state.res.second };
+    var all = v.first.concat(v.second).map(function (r) { return r.year; });
+    var i = all.indexOf(y);
+    if (i >= 0) {
+      box.textContent = '✓ 在你这次候选里：' + (i < v.first.length ? '重点年份第 ' + (i + 1) + ' 位' : '备选年份第 ' + (i - v.first.length + 1) + ' 位') + '。谢谢你来验证！';
+      box.className = 'fb-hit ok';
+    } else {
+      box.textContent = '不在这次的 6 个候选中 —— 这条反馈更珍贵，谢谢你来验证！';
+      box.className = 'fb-hit miss';
+    }
+  }
+
+  function fbExtraText() {
+    var extra = [];
+    var reg = ($('#fbReg') ? $('#fbReg').value : '').trim();
+    var meet = ($('#fbMeet') ? $('#fbMeet').value : '').trim();
+    var age = ($('#fbAge') ? $('#fbAge').value : '').trim();
+    var remote = ($('#fbRemote') ? $('#fbRemote').value : '').trim();
+    if (reg) extra.push('领证:' + reg);
+    if (meet) extra.push('认识:' + meet);
+    if (age) extra.push('年龄:' + age);
+    if (remote) extra.push('异地:' + remote);
+    var agree = $('#fbAgree');
+    if (agree && agree.checked) extra.push('同意匿名展示');
+    return extra.join('；');
   }
 
   function closeFb() {
@@ -11427,11 +11513,12 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
     if (state.fbKind === 'year') {
       var y = ($('#fbYear') ? $('#fbYear').value : '').trim();
       var note = ($('#fbNote') ? $('#fbNote').value : '').trim();
+      var ex = fbExtraText();
       var v = state.view || { first: res.first, second: res.second };
-      t = '【结婚应期反馈】\n八字：' + ch.pillars.join(' ') + '（' + ch.birthYear + ' 年 · ' + ch.sex + '）\n' +
+      t = '【结婚应期验证】\n八字：' + ch.pillars.join(' ') + '（' + ch.birthYear + ' 年 · ' + ch.sex + '）\n' +
         '页面给的重点年份：' + v.first.map(function (r) { return r.year; }).join(' ') +
         (v.second.length ? '；备选：' + v.second.map(function (r) { return r.year; }).join(' ') : '') + '\n' +
-        '实际结婚年份：' + (y || '（没填）') + (note ? '\n备注：' + note : '');
+        '实际结婚年份：' + (y || '（没填）') + (note ? '\n备注：' + note : '') + (ex ? '\n' + ex : '');
     } else {
       var msg = ($('#fbMsg') ? $('#fbMsg').value : '').trim();
       t = '【网站评价】神棍·结婚应期 → ' + (state.fbStar || 5) + ' 星' + (msg ? '\n' + msg : '');
@@ -11471,10 +11558,12 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
     if (isFb) {
       var ay = parseInt(($('#fbYear') ? $('#fbYear').value : '').trim(), 10);
       if (!(ay >= 1900 && ay <= 2100)) { toast('请先填写实际结婚年份（如 2014）'); return; }
+      var baseNote = ($('#fbNote') ? $('#fbNote').value : '').trim();
+      var extra = fbExtraText();
       payload = {
         pillars: ch.pillars.join(' '), year: ch.birthYear, sex: ch.sex,
         predicted: v.first.concat(v.second).map(function (r) { return r.year; }),
-        actual: ay, note: ($('#fbNote') ? $('#fbNote').value : '').trim()
+        actual: ay, note: baseNote + (extra ? (baseNote ? ' | ' : '') + extra : '')
       };
     } else {
       payload = { star: state.fbStar || 5, msg: ($('#fbMsg') ? $('#fbMsg').value : '').trim() };
@@ -11486,7 +11575,11 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
     }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j && j.ok, j: j }; }); })
       .then(function (x) {
         if (!x.ok) throw new Error((x.j && x.j.error) || 'fail');
-        toast(isFb ? '收到！谢谢你的反馈，会用来校正算法' : '谢谢你的评价！');
+        toast(isFb ? '收到！谢谢你回来验证，会用来校正算法' : '谢谢你的评价！');
+        if (isFb) {
+          var vlink = document.querySelector('[data-fb="year"]');
+          if (vlink) vlink.textContent = '✓ 已提交验证 · 谢谢';
+        }
         if (!isFb) {
           prependReview({ star: payload.star, msg: payload.msg, ts: new Date().toISOString() });
           setTimeout(loadReviews, 8000);
@@ -11494,7 +11587,7 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
         closeFb();
       })
       .catch(function () {
-        if (btn) { btn.disabled = false; btn.textContent = isFb ? '提交' : '提交评价'; }
+        if (btn) { btn.disabled = false; btn.textContent = isFb ? '提交验证' : '提交评价'; }
         toast('提交失败，可以点下面「复制…」发给神棍');
       });
   }
@@ -11513,6 +11606,7 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
     var box = $('#reviewsList'); if (!box) return;
     var hint = box.querySelector('.hint'); if (hint) box.innerHTML = '';
     box.insertAdjacentHTML('afterbegin', rvHtml(rv));
+    var sec = $('#reviewsSec'); if (sec) sec.style.display = 'block';
   }
 
   function loadReviews() {
@@ -11521,10 +11615,11 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
       .then(function (r) { return r.json(); })
       .then(function (j) {
         var list = (j && j.reviews) || [];
-        if (!list.length) { box.innerHTML = '<p class="hint">还没有评价 —— 排完盘后来给个分吧～</p>'; return; }
+        if (!list.length) { box.innerHTML = ''; $('#reviewsSec').style.display = 'none'; return; }
         box.innerHTML = list.map(rvHtml).join('');
+        $('#reviewsSec').style.display = 'block';
       })
-      .catch(function () { box.innerHTML = '<p class="hint">评价暂时加载不出来…</p>'; });
+      .catch(function () { box.innerHTML = ''; $('#reviewsSec').style.display = 'none'; });
   }
 
   function closeShareModal() {
@@ -11532,54 +11627,62 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
     document.body.style.overflow = '';
   }
 
+  /* v2 分享图：固定 3:4（720 × 960），只保留重点年份 / 备选年份 / 八字 / 扫码入口 */
   function shareCardHtml(res) {
     var ch = state.chart;
-    var ctx = { s1: res.s1, s2: res.s2 };
-    function row(r, i) {
-      return '<div style="display:flex;align-items:baseline;padding:6px 0;border-bottom:1px dashed #dfd3bd;">' +
-        '<span style="font-size:12px;color:#8a7c6a;width:16px;flex:none;">' + i + '</span>' +
-        '<span style="font-family:\'Songti SC\',\'Noto Serif SC\',serif;font-size:24px;font-weight:700;">' + r.year + '</span>' +
-        '<span style="font-family:\'Songti SC\',serif;font-size:19px;color:#7c241c;margin-left:8px;">' + r.gz + '</span>' +
-        '<span style="font-size:12px;color:#8a7c6a;margin-left:8px;">' + r.age + '岁</span>' +
-        '<span style="margin-left:auto;padding-left:12px;font-size:12.5px;color:#5a5044;text-align:right;">' + esc(yearWhy(r, ctx)) + '</span>' +
-        '</div>';
-    }
-    var h = '<div style="padding:30px 30px 24px;font-family:-apple-system,\'PingFang SC\',\'Noto Sans SC\',sans-serif;color:#1f1b16;">';
-    h += '<div style="display:flex;align-items:center;justify-content:space-between;">' +
-      '<div style="font-family:\'Songti SC\',serif;font-size:26px;font-weight:700;letter-spacing:3px;">神棍 · 结婚应期</div>' +
-      '<div style="font-size:12px;color:#8a7c6a;">shengun.net</div></div>';
-    h += '<table style="margin:16px auto 0;border-collapse:collapse;"><tr>' +
-      res.pillars.map(function (p) {
-        return '<td style="padding:0 12px;text-align:center;font-family:\'Songti SC\',serif;font-size:30px;line-height:36px;font-weight:700;">' +
-          '<div>' + p[0] + '</div><div>' + p[1] + '</div></td>';
-      }).join('') + '</tr></table>';
     var v = state.view || { first: res.first, second: res.second };
-    h += '<div style="text-align:center;font-size:13px;color:#8a7c6a;margin-top:6px;">' + esc(ch.sex) + '</div>';
-    h += '<div style="text-align:center;font-size:13px;color:#5a5044;margin-top:2px;">日主 ' + res.dm + res.me + ' · 印 ' + res.yin + ' · ' + esc(res.yy) + ' · 配偶星 ' + res.star + '</div>';
-    if (v.first.length) {
-      h += '<div style="text-align:center;font-size:15px;color:#7c241c;margin-top:8px;">我的婚期窗口在 ' +
-        v.first.slice(0, 2).map(function (r) { return r.year; }).join('–') + '，你的呢？</div>';
-    }
-    h += '<div style="margin-top:20px;">';
-    h += '<div style="font-family:\'Songti SC\',serif;font-size:20px;font-weight:700;letter-spacing:2px;color:#7c241c;">重点年份</div>';
-    h += v.first.map(function (r, i) { return row(r, i + 1); }).join('');
-    h += '<div style="font-family:\'Songti SC\',serif;font-size:20px;font-weight:700;letter-spacing:2px;color:#7c241c;margin-top:16px;">备选年份</div>';
-    h += v.second.map(function (r, i) { return row(r, i + 1); }).join('');
-    h += '</div>';
-    var q1 = window.SHENGUN_QR || '', q2 = window.SHENGUN_QR2 || '', qs = window.SHENGUN_SITE_QR || '';
-    function qrBox(src, cap, size) {
-      return '<div style="text-align:center;' + (size > 100 ? 'flex:1.6;' : 'flex:1;') + '">' +
-        '<img src="' + src + '" style="width:' + size + 'px;height:' + size + 'px;border:1px solid #dfd3bd;border-radius:8px;padding:4px;background:#fff;">' +
-        '<div style="font-size:11px;color:#5a5044;margin-top:4px;line-height:1.4;">' + cap + '</div></div>';
-    }
-    if (qs || q1 || q2) {
-      h += '<div style="display:flex;align-items:flex-start;gap:8px;margin-top:20px;">' +
-        (qs ? qrBox(qs, '扫码测你的<br>结婚应期', 132) : '') +
-        (q1 ? qrBox(q1, '捕捉神棍？<br>码上来聊！', 86) : '') +
-        (q2 ? qrBox(q2, '神棍小红书<br>命理知识', 86) : '') +
-        '</div>';
-    }
-    h += '<div style="margin-top:16px;font-size:11px;color:#8a7c6a;">传统命理文化推演，仅供参考，不构成婚姻或人生决策依据。</div>';
+    var first = v.first.slice(0, 3);
+    var second = v.second.slice(0, 3);
+    var n = first.length || 1;
+    var cellW = Math.floor(10000 / n) / 100;
+    var ctx = { s1: res.s1, s2: res.s2 };
+    var cells = first.map(function (r, i) {
+      var last = i === n - 1;
+      var why = yearWhy(r, ctx).split(' · ').slice(0, 2).join(' · ');
+      return '<td style="width:' + cellW + '%;padding:0 ' + (last ? '0' : '8px') + ' 0 0;vertical-align:top;">' +
+        '<div style="background:' + (i === 0 ? '#7c241c' : '#a5342a') + ';border-radius:16px;padding:16px 4px 13px;text-align:center;color:#fff7ee;">' +
+        '<div style="font-size:12px;letter-spacing:2px;opacity:.82;">重点 0' + (i + 1) + '</div>' +
+        '<div style="font-family:Songti SC,serif;font-size:50px;font-weight:700;line-height:1.15;letter-spacing:1px;">' + r.year + '</div>' +
+        '<div style="font-size:14px;opacity:.92;">' + r.gz + ' · ' + r.age + '岁</div>' +
+        (why && why !== '—' ? '<div style="font-size:11.5px;opacity:.85;margin-top:2px;">' + esc(why) + '</div>' : '') +
+        '</div></td>';
+    }).join('');
+    var back = second.map(function (r) {
+      return '<span style="display:inline-block;margin:0 3px;padding:3px 11px;border:1px solid rgba(165,52,42,.45);border-radius:999px;color:#7c241c;font-family:Songti SC,serif;font-size:19px;font-weight:600;">' + r.year + '</span>';
+    }).join('');
+
+    var h = '<div style="width:720px;height:960px;box-sizing:border-box;position:relative;overflow:hidden;background:#f5efe3;font-family:-apple-system,BlinkMacSystemFont,PingFang SC,Noto Sans SC,sans-serif;color:#1f1b16;padding:34px 34px 28px;">';
+    h += '<div style="position:absolute;left:0;top:0;width:720px;height:8px;background:#a5342a;"></div>';
+    h += '<table style="width:100%;border-collapse:collapse;"><tr>' +
+      '<td style="font-family:Songti SC,serif;font-size:25px;font-weight:700;letter-spacing:2px;">神棍 · 结婚应期</td>' +
+      '<td style="text-align:right;font-size:13px;color:#8a7c6a;">shengun.net</td></tr></table>';
+    h += '<div style="text-align:center;margin-top:44px;">' +
+      '<div style="font-size:14px;letter-spacing:6px;color:#8a7c6a;">候 选 年 份 · 按 匹 配 分</div>' +
+      '<div style="font-family:Songti SC,serif;font-size:54px;font-weight:700;letter-spacing:4px;line-height:1.25;color:#7c241c;margin-top:8px;">我的结婚应期</div>' +
+      '</div>';
+    h += '<div style="margin-top:26px;"><div style="font-size:13px;letter-spacing:3px;color:#8a7c6a;text-align:center;margin-bottom:8px;">重点年份</div>';
+    h += '<table style="width:100%;border-collapse:collapse;table-layout:fixed;"><tr>' + cells + '</tr></table></div>';
+    if (back) h += '<div style="text-align:center;margin-top:16px;font-size:14px;"><span style="color:#8a7c6a;">备选年份 </span>' + back + '</div>';
+    h += '<div style="margin-top:24px;padding:14px 0 12px;border-top:1px dashed #cdbb9f;border-bottom:1px dashed #cdbb9f;text-align:center;">' +
+      '<div style="font-family:Songti SC,serif;font-size:22px;font-weight:600;letter-spacing:1px;">' + res.pillars.join('　') + '　·　' + esc(ch.sex) + '</div>' +
+      '<div style="font-size:13px;color:#8a7c6a;margin-top:3px;">日主 ' + res.dm + res.me + ' · 配偶星 ' + res.star + ' · 印 ' + res.yin + '</div>' +
+      '</div>';
+    h += '<div style="margin-top:20px;text-align:center;font-size:14px;line-height:1.8;color:#5a5044;">应期是一组候选，不是哪一年注定。<br>越靠前，匹配分越高。</div>';
+    h += '<div style="margin-top:26px;text-align:center;"><span style="display:inline-block;padding:8px 20px;border:1px dashed rgba(165,52,42,.45);border-radius:999px;font-size:14px;color:#7c241c;">结婚后，记得回来验证你的真实年份 →</span></div>';
+
+    var qs = window.SHENGUN_SITE_QR || '', av = window.SHENGUN_AVATAR || '';
+    h += '<div style="position:absolute;left:34px;right:34px;bottom:26px;">' +
+      '<table style="width:100%;border-collapse:collapse;"><tr>' +
+      (qs ? '<td style="width:118px;vertical-align:middle;"><img src="' + qs + '" style="width:112px;height:112px;border:1px solid #dfd3bd;border-radius:10px;background:#fff;padding:4px;display:block;"></td>' : '') +
+      '<td style="vertical-align:middle;padding:0 10px 0 14px;">' +
+        '<div style="font-family:Songti SC,serif;font-size:30px;font-weight:700;letter-spacing:1px;">你大概哪一年结婚？</div>' +
+        '<div style="font-size:14px;color:#5a5044;margin-top:2px;">扫码免费测你的结婚应期 · 本地计算不上传</div>' +
+        '<div style="font-size:13px;color:#8a7c6a;margin-top:6px;">小红书：我当神棍这些年 · 3880793167</div>' +
+      '</td>' +
+      (av ? '<td style="width:64px;text-align:right;vertical-align:middle;"><img src="' + av + '" style="width:58px;height:58px;border-radius:50%;border:2px solid #fffdf8;display:block;margin-left:auto;"></td>' : '') +
+      '</tr></table>' +
+      '<div style="font-size:11px;color:#9a8c79;margin-top:8px;">传统命理文化推演 · 仅供参考 · 不构成婚姻或人生决策依据</div>' +
+      '</div>';
     h += '</div>';
     return h;
   }
