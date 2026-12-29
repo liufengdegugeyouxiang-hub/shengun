@@ -11251,18 +11251,18 @@ window.SHENGUN_BANNER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCM
     h.push('<details class="chart-fold"><summary>查看完整排盘（基本信息 · 基本排盘 · 专业细盘）</summary>' +
       chartTabsHtml(ch) + '</details>');
 
-    h.push('<div class="card"><h2><span class="idx">1</span>判阴阳</h2>' +
+    h.push('<div class="card"><h2><span class="idx">1</span>判断阴阳是否平衡</h2>' +
       '<div><span class="tag accent">' + res.yy + '</span></div>' +
       '<p class="reason">' + esc(res.yyReason) + '</p></div>');
 
-    h.push('<div class="card"><h2><span class="idx">2</span>定配偶星</h2>' +
+    h.push('<div class="card"><h2><span class="idx">2</span>确定配偶星</h2>' +
       '<div style="font-family:serif;font-size:30px;letter-spacing:2px">' +
       '<span style="color:var(--accent-2)">' + res.star + '</span>' +
       '<span style="font-size:14px;color:var(--muted);margin-left:8px;font-family:inherit">首选配偶星' +
       (res.starsUsed.length > 1 ? '（同列次选 ' + res.starsUsed.slice(1).join('、') + '）' : '') + '</span></div>' +
       '<p class="reason">' + esc(res.starReason) + '</p>' + starCandHtml(res) + '</div>');
 
-    h.push('<div class="card"><h2><span class="idx">3</span>印与特殊情况</h2>' +
+    h.push('<div class="card"><h2><span class="idx">3</span>是否有特殊情况</h2>' +
       '<p class="reason">印（正偏都算，四库藏干、长生、本气）：<b>' + res.yin + '</b></p>' +
       specialHtml(res) + '</div>');
 
