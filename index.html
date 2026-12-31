@@ -452,6 +452,8 @@ animation:sheet-unfold .54s cubic-bezier(.2,.78,.26,1) both}
     if (el.tagName === 'A' && /xhslink\.com|xiaohongshu\.com/.test(el.href || '')) { track('click_xhs', { page: pageName() }); return; }
     var fb = el.closest('[data-fb]');
     if (fb) { track('click_consult', { type: 'feedback', kind: fb.getAttribute('data-fb') || '' }); return; }
+    var qr = el.closest('[data-qr]');
+    if (qr) { track('click_consult', { type: qr.getAttribute('data-qr') || '' }); return; }
     if (el.tagName === 'A' && el.getAttribute('href') === '#cc-consult') { track('click_consult', { type: 'consult' }); return; }
     if (el.id === 'qrSend' || el.id === 'fbSend') { track('click_consult', { type: 'review' }); return; }
     var door = el.closest('[data-door]');

@@ -703,14 +703,18 @@ body.has-output .topline{gap:4px;white-space:nowrap}.topline [data-book]{font-si
 .leaf-ink{position:absolute;inset:19.4% 7% 40%;display:flex;flex-direction:column;justify-content:center;gap:8px;gap:2cqw}.leaf-tier+.leaf-tier{border-top:1px solid #b68d5180;padding-top:8px;padding-top:2cqw}.tier-name{font:500 15px/1.25 var(--serif);font-size:clamp(13px,4.5cqw,20px);color:#735231;letter-spacing:.22em;text-indent:.22em}.leaf-years{display:flex;justify-content:center;gap:1.8%;margin-top:1.4%}
 .paint-leaf .cc-yr,.paint-leaf .cc-yr.sm{flex:0 1 31%;cursor:pointer;border:0;background:transparent;box-shadow:none;min-width:0;min-height:44px;margin:0;padding:0 2px;border-radius:3px;color:var(--leaf-color);font:600 27px/1.1 Georgia,'Times New Roman',serif;font-size:clamp(21px,8.25cqw,35px);border-bottom:1px solid #a55d3a4a;letter-spacing:.015em}.paint-leaf .cc-yr.sm{font-size:clamp(20px,7.7cqw,32px);color:#5f4133}.paint-leaf .cc-yr[aria-pressed=true]{color:#952e21;background:#b8492c0e;border-bottom:2px solid #a23d2d}.paint-leaf .leaf-hint{margin:0;font-size:13px;line-height:1.35;letter-spacing:.08em;color:#73553b}.office-core{font-size:15px;font-size:clamp(13px,4.15cqw,18px);line-height:1.52;color:#213e36;text-wrap:balance}.office-core strong{display:block;font-size:clamp(20px,7cqw,30px);color:var(--leaf-color);font-weight:700;letter-spacing:.09em}.office-core p{font:inherit;margin:5px 0}.office-core p:first-of-type{padding-top:6px;border-top:1px solid #a6844e88;margin-inline:3%}.office-core small{font-size:.95em;color:#535334}
 #step3 .btn.leaf-main{min-height:50px;width:100%;margin:12px 0 0;letter-spacing:.12em;font:500 18px/1.4 var(--serif);border:1px solid var(--rim);outline:1px solid #f8d69b55;outline-offset:-5px;color:#ffecc2;background:var(--accent)}.leaf-sub,.watch-head{display:flex;align-items:center;justify-content:space-evenly;flex-wrap:wrap;gap:0 8px}.leaf-sub button,.leaf-sub a,.watch-head button,.next-window,.verify-return{font:15px/1.5 var(--serif);color:var(--accent-2);background:none;cursor:pointer;border:0;min-height:44px;display:inline-flex;align-items:center;padding:0 2px;text-decoration:none}.leaf-sub button:hover,.leaf-sub a:hover,.watch-head button:hover,.next-window:hover,.verify-start:hover{text-decoration:underline;text-underline-offset:4px}.leaf-sub.lower{margin:10px auto 0}.watch-head{justify-content:space-between}.watch-head h2{margin:0}.verify-return{display:flex;margin:12px auto;justify-content:center;padding:8px 20px;border:1px solid var(--rim);border-radius:3px;background:var(--tint)}
-.love-next-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 2px}
-.love-next-row .verify-return,.love-next-row .cc-more{display:flex;align-items:center;justify-content:center;min-height:48px;margin:0;padding:8px 10px;border:1px solid var(--rim);border-radius:4px;background:var(--tint);color:#ffe6bb;font:600 16px/1.3 var(--serif);letter-spacing:.06em;text-decoration:none;white-space:nowrap;box-shadow:inset 0 0 0 1px #f8d69b2e}
-.love-next-row .verify-return{background:var(--accent);color:#ffecc2;outline:1px solid #f8d69b44;outline-offset:-4px}
-.love-next-row .verify-return:hover,.love-next-row .cc-more:hover{filter:brightness(1.12);text-decoration:none}
-.card.consult{scroll-margin-top:14px}
+.next-actions-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 2px}
+.next-actions-row .verify-return,.next-actions-row .cc-more{display:flex;align-items:center;justify-content:center;min-height:48px;margin:0;padding:8px 10px;border:1px solid var(--rim);border-radius:4px;background:var(--tint);color:#ffe6bb;font:600 16px/1.3 var(--serif);letter-spacing:.06em;text-decoration:none;white-space:nowrap;box-shadow:inset 0 0 0 1px #f8d69b2e}
+.next-actions-row .verify-return{background:var(--accent);color:#ffecc2;outline:1px solid #f8d69b44;outline-offset:-4px}
+.next-actions-row .verify-return:hover,.next-actions-row .cc-more:hover{filter:brightness(1.12);text-decoration:none}
+#qrModal .modal-box{max-width:340px;padding:20px 18px;margin:8vh auto 24px;text-align:center}
+#qrModal .qr-modal-title{font:600 22px/1.4 var(--serif);color:var(--accent-2);letter-spacing:.1em;margin:0 0 14px}
+#qrModal .qr{width:min(62vw,236px);height:auto;max-width:100%;display:block;margin:0 auto 12px;padding:8px;background:#fff;border-radius:4px}
+#qrModal .reason{font:500 16px/1.6 var(--serif);color:var(--ink);margin:0 0 4px}
+#qrModal .hint{font-size:13px;margin:0;color:var(--muted)}
 #result-body .leaf-notes,#result-body #office{margin-top:8px}.leaf-notes .plain-why{color:var(--ink-2);margin:0 0 10px;font-size:14px;line-height:1.7}.leaf-notes #leaf-reading{border-top:1px solid var(--line)}#leaf-reading{scroll-margin:14px;line-height:1.75;font-size:15px;overflow-wrap:anywhere}#leaf-reading h3{font:600 17px/1.6 var(--serif);color:var(--art);margin:10px 0 5px}#leaf-reading .yr2-why{margin:4px 0;padding-left:18px;font-size:15px;line-height:1.8}#leaf-reading p{margin:6px 0}#result-body .proof-fold{margin-top:12px}.proof-fold[open]{padding-bottom:14px}.proof-fold .card{margin:8px 0;box-shadow:none;border:0;padding-block:7px}.proof-fold>p{padding-inline:14px}.routes,.edition{display:flex;gap:5px;margin:12px 0}.routes button,.edition button{color:var(--ink);min-height:44px;font:16px/1.45 var(--serif);background:none;border:1px solid var(--line);border-radius:3px;flex:1;cursor:pointer;padding:6px 2px}.routes small{display:block;font-size:13px}.routes button[aria-pressed=true],.edition button[aria-pressed=true]{color:#ffedc1;border-color:var(--rim);background:var(--accent)}.result-foot{flex-wrap:wrap}.result-foot button{min-width:fit-content}
 #shareModal,#fbModal{overscroll-behavior:contain;overflow-y:auto}#shareModal .modal-box{max-width:480px;padding:12px 16px;margin:0 auto 24px;max-height:none;overflow:visible}#shareModal .modal-title{margin:0;font-size:15px}#shareModal .edition{margin:6px 0 0}#shareOptions .cc-hide{display:flex;justify-content:center;font:14px/1.5 var(--body);min-height:40px;align-items:center;gap:6px;color:var(--ink);margin:0}#shareImg{width:100%;height:auto;max-height:58svh;object-fit:contain;display:block;margin:0 auto}#shareOptions[hidden]+#shareImg{max-height:none}#shareModal .btn-row{margin:9px 0 0}#shareVerify{margin:6px 0 0}
-@media(max-width:360px){body.has-output .topline :is(.author,.return,[data-book]){font-size:12px;letter-spacing:0;padding-inline:0}body.has-output .topline svg{width:14px}.paint-leaf .leaf-hint{font-size:12px}.leaf-ink{gap:3px}.office-core{line-height:1.38}.leaf-tier+.leaf-tier{padding-top:4px}.leaf-sub button,.leaf-sub a{font-size:14px}.love-next-row{gap:8px}.love-next-row .verify-return,.love-next-row .cc-more{font-size:15px;padding:6px 4px;letter-spacing:.02em}.office-core p{margin:3px 0}}
+@media(max-width:360px){body.has-output .topline :is(.author,.return,[data-book]){font-size:12px;letter-spacing:0;padding-inline:0}body.has-output .topline svg{width:14px}.paint-leaf .leaf-hint{font-size:12px}.leaf-ink{gap:3px}.office-core{line-height:1.38}.leaf-tier+.leaf-tier{padding-top:4px}.leaf-sub button,.leaf-sub a{font-size:14px}.next-actions-row{gap:8px}.next-actions-row .verify-return,.next-actions-row .cc-more{font-size:15px;padding:6px 4px;letter-spacing:.02em}.office-core p{margin:3px 0}}
 @media(max-height:740px){.is-result .leaf-wrap{max-width:min(100%,55svh)}}
 @media(prefers-reduced-motion:reduce){.opening-mark{display:none!important}}
 
@@ -884,6 +888,16 @@ body.book-open{overflow:hidden}
     </div>
   </div>
 
+  <div id="qrModal" class="modal" role="dialog" aria-modal="true" aria-label="神棍二维码" style="display:none">
+    <div class="modal-box qr-modal-box">
+      <div class="modal-title qr-modal-title" id="qrTitle"></div>
+      <div id="qrBody"></div>
+      <div class="btn-row">
+        <button class="btn ghost small" id="qrClose" type="button">关闭</button>
+      </div>
+    </div>
+  </div>
+
   <div id="shareModal" class="modal" role="dialog" aria-modal="true" aria-label="结果图片" style="display:none">
     <div class="modal-box">
       <div class="modal-title">长按保存图片，或点「下载图片」<br><span class="share-tip">保存后可以发小红书，@我当神棍这些年</span></div>
@@ -1035,6 +1049,8 @@ body.book-open{overflow:hidden}
     if (el.tagName === 'A' && /xhslink\.com|xiaohongshu\.com/.test(el.href || '')) { track('click_xhs', { page: pageName() }); return; }
     var fb = el.closest('[data-fb]');
     if (fb) { track('click_consult', { type: 'feedback', kind: fb.getAttribute('data-fb') || '' }); return; }
+    var qr = el.closest('[data-qr]');
+    if (qr) { track('click_consult', { type: qr.getAttribute('data-qr') || '' }); return; }
     if (el.tagName === 'A' && el.getAttribute('href') === '#cc-consult') { track('click_consult', { type: 'consult' }); return; }
     if (el.id === 'qrSend' || el.id === 'fbSend') { track('click_consult', { type: 'review' }); return; }
     var door = el.closest('[data-door]');
@@ -10997,6 +11013,9 @@ if(node)module.exports=office;else root.BZ_OFFICE=office;
       if (e.target.closest('#fbCopy')) fbCopy();
       if (e.target.closest('#fbSend')) fbSend();
     });
+    if ($('#qrModal')) $('#qrModal').addEventListener('click', function (e) {
+      if (e.target === this || e.target.closest('#qrClose')) closeQrModal();
+    });
     $('#btn-demo').addEventListener('click', fillDemo);
     /* 结果页：排盘 tab 切换 / 专业细盘点大运流年 / 保存排盘图片 */
     $('#result-body').addEventListener('click', function (e) {
@@ -11006,6 +11025,7 @@ if(node)module.exports=office;else root.BZ_OFFICE=office;
       if (e.target.closest('[data-xhs]')) { e.preventDefault(); if (typeof xhsCopy === 'function') xhsCopy(); return; }
       if (e.target.closest('#btn-save-chart')) { saveChartImage(); return; }
       if (e.target.closest('[data-reform]')) { e.preventDefault(); show('step1'); return; }
+      if (e.target.closest('[data-qr]')) { e.preventDefault(); openQrModal(e.target.closest('[data-qr]').dataset.qr); return; }
       if (e.target.closest('[data-fb]')) { e.preventDefault(); openFb(e.target.closest('[data-fb]').dataset.fb); return; }
       var ch = state.chart; if (!ch) return;
       var dyEl = e.target.closest('[data-dy]');
@@ -11623,23 +11643,33 @@ if(node)module.exports=office;else root.BZ_OFFICE=office;
     });
   }
 
-  function consultHtml() {
-    var q1 = window.SHENGUN_QR || '';
-    var qa = window.SHENGUN_ALIPAY || '';
-    var h = '';
-    h += '<div class="card consult" id="cc-consult"><h2><span class="idx">询</span>捕捉神棍</h2>' +
-      '<div class="consult-row">' +
-      (q1 ? '<img class="qr" src="' + q1 + '" alt="微信二维码">' : '<div class="qr qr-empty">微信二维码<br>待上传</div>') +
-      '<div class="consult-txt"><p class="reason">捕捉神棍？码上来聊！</p>' +
-      '<p class="hint">长按二维码可保存图片。</p></div></div></div>';
-    if (qa) {
-      h += '<div class="card consult" id="cc-alipay"><h2><span class="idx">赏</span>打赏神棍</h2>' +
-        '<div class="consult-row">' +
-        '<img class="qr" src="' + qa + '" alt="支付宝收款码">' +
-        '<div class="consult-txt"><p class="reason">打赏神棍？你真是大大大好人！</p>' +
-        '<p class="hint">长按二维码可保存图片。</p></div></div></div>';
+  /* 二维码已收入「打赏神棍」「捕捉神棍」按钮，点开弹层查看。 */
+  function consultHtml() { return ''; }
+  function openQrModal(kind) {
+    var alipay = kind === 'alipay', src = alipay ? window.SHENGUN_ALIPAY : window.SHENGUN_QR;
+    var title = $('#qrTitle'), body = $('#qrBody'); if (!title || !body) return;
+    state.qrOpener = document.activeElement;
+    title.textContent = alipay ? '随喜添香' : '传笺问津';
+    body.replaceChildren();
+    if (src) {
+      var img = document.createElement('img'); img.className = 'qr'; img.src = src;
+      img.alt = alipay ? '支付宝收款码' : '微信二维码'; body.appendChild(img);
+    } else {
+      var empty = document.createElement('div'); empty.className = 'qr qr-empty';
+      empty.textContent = (alipay ? '支付宝收款码' : '微信二维码') + '待上传'; body.appendChild(empty);
     }
-    return h;
+    var reason = document.createElement('p'); reason.className = 'reason';
+    reason.textContent = alipay ? '打赏神棍？你真是大大大好人！' : '捕捉神棍？码上来聊！';
+    var hint = document.createElement('p'); hint.className = 'hint'; hint.textContent = '长按二维码可保存图片。';
+    body.appendChild(reason); body.appendChild(hint);
+    $('#qrModal').style.display = 'block'; document.body.style.overflow = 'hidden';
+    if ($('#qrClose')) $('#qrClose').focus({ preventScroll: true });
+  }
+  function closeQrModal() {
+    var modal = $('#qrModal'); if (!modal || modal.style.display === 'none') return;
+    modal.style.display = 'none'; if ($('#qrBody')) $('#qrBody').replaceChildren();
+    document.body.style.overflow = '';
+    if (state.qrOpener && state.qrOpener.isConnected) state.qrOpener.focus({ preventScroll: true });
   }
 
   function onGo() {
@@ -11883,12 +11913,9 @@ function scrollHead(name,body) {
   return '<div class="leaf-wrap"><section class="paint-leaf" aria-label="'+name+'"><h2 class="sr-leaf">'+name+'</h2><div class="leaf-ink">'+body+'</div></section>'+act+
     (state.isDemo?'':'<div class="leaf-sub"><button type="button" data-keep="leaf">收入笺册</button><button type="button" data-xhs="1">分享给朋友 →</button></div>')+'</div>';
 }
-function scrollFoot(mode){
-  const love=mode==='love';
-  const friend=love?'':'<button type="button" data-friend>替朋友问一问 →</button>';
-  const rate=state.isDemo?'<button type="button" data-save-img>保存示例笺</button>':'<button type="button" data-fb="star">给神棍观星打分</button>';
-  const links=love?'<a href="#cc-alipay">打赏神棍</a><a href="#cc-consult">捕捉神棍</a>':'<a href="#cc-consult">详细咨询 ↓</a>';
-  return '<div class="leaf-sub lower">'+friend+rate+links+'</div>';
+function scrollFoot(){
+  const rate=state.isDemo?'<button type="button" data-save-img>保存示例笺</button>':'<button type="button" data-fb="star" aria-label="给神棍观星打分">留墨题星</button>';
+  return '<div class="leaf-sub lower">'+rate+'<button type="button" data-qr="alipay" aria-label="打赏神棍">随喜添香</button><button type="button" data-qr="wechat" aria-label="捕捉神棍">传笺问津</button></div>';
 }
 function leafLines(s){
   if(s.kind==='office')return [s.title,s.alt,'行业五行：'+s.element,'行业举例：'+s.examples,'关键依据：'+s.basis,s.conf+' · '+s.boundary].filter(Boolean);
@@ -12006,7 +12033,7 @@ function initScroll(){
   });
   $('#hideBirth').addEventListener('change',function(){state.hideBirth=this.checked;openScrollImage(state.edition,true)});
   document.addEventListener('keydown',e=>{if(e.key!=='Escape'||$('#myBook[open]'))return;
-    if($('#shareModal').style.display==='block')closeShareModal();else if($('#fbModal').style.display==='block')closeFb()});
+    if($('#shareModal').style.display==='block')closeShareModal();else if($('#fbModal').style.display==='block')closeFb();else if($('#qrModal')&&$('#qrModal').style.display==='block')closeQrModal()});
 }
 
   var hourHeads='<th>事业方向</th><th>行业与层次</th>';
@@ -12142,7 +12169,7 @@ function initScroll(){
   /** @param {CareerResult} res */
   function renderResult(res) {
     state.res=res;
-    $('#result-body').innerHTML=sheetMetaHtml(state.chart,state.isDemo)+officeHtml(res)+'<details class="chart-fold"><summary>查看完整排盘</summary>'+chartTabsHtml(state.chart)+'</details>'+scrollFoot()+'<p class="cc-cross"><a href="love.html" class="cc-more">也看看 · 婚书几时至 →</a></p>'+consultHtml();
+    $('#result-body').innerHTML=sheetMetaHtml(state.chart,state.isDemo)+officeHtml(res)+'<details class="chart-fold"><summary>查看完整排盘</summary>'+chartTabsHtml(state.chart)+'</details>'+'<div class="next-actions-row"><button class="verify-return" type="button" data-friend>代友问禄 →</button><a href="love.html" class="cc-more">兼问姻缘 →</a></div>'+scrollFoot();
     setChartTab(state.tab || 'basic');
   }
   function copyResult(){
