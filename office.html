@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#071522">
   <title>俸禄何处领｜神棍</title>
-  <meta name="description" content="按生辰或四柱看事业方向、行业五行及依据。分辨吃皇粮、打工和自营，兼看其他可能。">
+  <meta name="description" content="按生辰或四柱看事业方向与依据：吃皇粮（考编、体制内、国企）、打工（含大厂）还是自己经营。">
   <meta property="og:title" content="俸禄何处领｜神棍">
-  <meta property="og:description" content="按生辰或四柱看事业方向、行业五行及依据。分辨吃皇粮、打工和自营，兼看其他可能。">
+  <meta property="og:description" content="按生辰或四柱看事业方向与依据：吃皇粮（考编、体制内、国企）、打工（含大厂）还是自己经营。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://shengun.net/office.html">
   <link rel="canonical" href="https://shengun.net/office.html">
@@ -608,11 +608,14 @@ body:before{opacity:1}.night{position:fixed;inset:0;z-index:-1;pointer-events:no
 #result-body .cc-hide{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:13px;color:var(--muted);cursor:pointer}
 #result-body .cc-hide input{flex:none}
 .cc-cross{text-align:center;margin:16px 0 0;font-size:14px}
+.year-hint{margin:0 0 4px;font-size:13px;line-height:1.55;color:var(--muted)}
 
 /* 与生辰帖同卷：沿用墨底、金线、青玉强调色。 */
 #office{font:16px/1.7 var(--body);overflow-wrap:anywhere}
 #office header{gap:14px;border:0;padding:0;font:500 21px/1.4 var(--serif);color:var(--gold);letter-spacing:.12em}
 #office header small{letter-spacing:.09em;color:var(--ink-2)}
+.career-gloss{font:13px/1.65 var(--body);color:var(--muted);text-align:center;margin:2px 0 10px;text-wrap:balance}
+.career-gloss b{color:var(--gold);font-weight:500}
 .career-verdict{margin:12px 0 6px;padding:14px 4px 16px;text-align:center;color:var(--art);background:linear-gradient(90deg,transparent,var(--tint) 50%,transparent);border-block:1px solid var(--line)}
 #office .career-verdict h2{background:none;margin:0;padding:0;letter-spacing:.08em;font:600 clamp(25px,7vw,33px)/1.42 var(--serif);color:#ffebc4}
 #office .career-verdict h2:before,#office .career-verdict h2:after{display:none}
@@ -726,7 +729,7 @@ body:before{opacity:1}.night{position:fixed;inset:0;z-index:-1;pointer-events:no
             <label class="lab" for="bornYearBtn">降生之年（公历）</label>
           <button type="button" class="year-btn" id="bornYearBtn" aria-controls="bornYearPanel" aria-expanded="false">请择生年</button>
           <div class="year-panel" id="bornYearPanel" style="display:none"></div>
-            <p class="hint">据此核定生辰，推算起运之期。</p>
+            <p class="hint">只列与年柱相合的公历年份，据此核定生辰与起运。</p>
         </div>
       </div>
 
@@ -758,7 +761,7 @@ body:before{opacity:1}.night{position:fixed;inset:0;z-index:-1;pointer-events:no
     </main>
   <section class="faq">
     <h3>问答释疑</h3>
-      <details><summary>如何看吃皇粮、打工和当老板？</summary><p>不必选职业。先看财官从哪里来，再看日主如何取得。年月也代表社会，不能见外财就断有编制。皇粮五路只是初筛，仍须查根气、冲穿与实际做功。</p></details>
+      <details><summary>如何看吃皇粮、打工和当老板？</summary><p><b>吃皇粮</b>指考编、体制内、国企等稳定单位；<b>打工</b>指受雇任职，包括大厂与各类企业；<b>老板</b>指自己经营或独立接单。不必先选职业：先看财官从哪里来，再看日主如何取得。年月也代表社会，不能见外财就断有编制。皇粮五路只是初筛，仍须查根气、冲穿与实际做功。</p></details>
       <details><summary>「可兼有」与「备选」有何不同？</summary><p>两条做功各有依据，才列「可兼有」。同一组字有不同解释，只列「备选」。证据相近时，先后只作核对次序；实在不足时保留「待辨」。</p></details>
       <details><summary>行业、职务和规模能看多细？</summary><p>行业从做功的源头取象，不按五行多少排职业。行业举例是把方向换成常见岗位，不能据此认定具体单位、编制、职务或营业额。置信度只表示原局依据的完整程度，不是现实命中率。</p></details>
       <details><summary>生时无从考，如何起盘？</summary><p>勾「时辰不详」，便可对读十二时辰所见的方向与层次。择一时辰，细阅其据。若所见有异，宜先查证生时，切勿因喜其言而反推时辰。</p></details>
@@ -10389,11 +10392,11 @@ if(node)module.exports=office;else root.BZ_OFFICE=office;
  const reference='';
  // 单一五行只给宽方向。细分岗位是用于解释方向的现实示例。
  const fields={
-   木:['林业与教育','林业','学校教育','园林绿化'],
-   火:['教育与文化','学校教育','文化传媒','能源电力'],
-   土:['土地与矿产','土地管理','矿产资源','建筑工程'],
-   金:['金融、法律与机械','银行金融','法律服务','机械制造','交通管理'],
-   水:['水务与流通','水务管理','物流运输','税务服务']
+   木:['教育培训与内容创意','教育培训','新媒体内容','设计创意','出版文创'],
+   火:['文化传媒与美业生活','新媒体运营','影视短视频','美业美容','餐饮生活'],
+   土:['房产建筑与电商生活','房产建筑','电商零售','本地生活服务','宠物服务'],
+   金:['金融法律与医疗机械','金融财会','法律服务','医疗健康','机械制造'],
+   水:['物流数据与电商流通','物流运输','电商运营','数据统计','跨境贸易']
  };
  /** @param {CareerOffer} r @param {CareerEngine} E @param {string} [sex] */
  function industry(r,E,sex){
@@ -10415,22 +10418,22 @@ if(node)module.exports=office;else root.BZ_OFFICE=office;
      note=wealth?name(wealth)+'，生'+officer.c+wx(officer)+'，再生印；先从财源取'+element+'。':
        name(officer)+'，生'+seal.c+wx(seal)+'；未见明确生官的财，先从官杀取象。';
      if(wx(first)==='金'&&wx(second)==='水'){
-       element='金水';field='金融、法律与数据';
+       element='金水';field='金融法律与医疗数据';
        examples=['银行金融','法律服务','医疗健康','数据统计'];
        note+='所取源头为金，金生水，故金水同看。';
        sectorRef='';
      }else if(element==='金'){
-       field='金融、法律与交通';examples=['银行金融','法律服务','铁路运输'];
+       field='金融法律与医疗交通';examples=['金融财会','法律服务','医疗健康','轨道交通'];
      }else if(element==='水'){
-       field='水务与税务';examples=['水务管理','税务服务','物流运输'];
+       field='物流数据与电商税务';examples=['电商运营','物流运输','数据统计','税务服务'];
      }
      if(wealth)sectorRef+='';
    }else if(food&&wealth){
      element=wx(food)+wx(wealth);
      note=name(food)+'，生'+name(wealth)+'。五行看生财的两端，举例再分财的归属。';
      sectorRef='';
-     if(pub){field='教育与专业技术';examples=['学校教育','文化传媒','专业技术服务'];}
-     else{field='中介与销售服务';examples=['房产中介','销售服务','技术服务','市场推广'];}
+     if(pub){field='教育培训与内容创意';examples=['教育培训','新媒体运营','专业技术服务'];}
+     else{field='电商新媒体与中介服务';examples=['电商零售','新媒体运营','房产中介','设计服务'];}
    }else if(food&&officer&&officer.t==='七杀'){
      element=wx(food)+wx(officer);
      note=name(food)+'，制'+name(officer)+'。此处按制杀取岗位方向，不按官印相生取行业。';
@@ -10599,6 +10602,16 @@ if(node)module.exports=office;else root.BZ_OFFICE=office;
 
     function render() {
       curYear = btnId === 'yearBtn' ? DP.y : PY.year;
+      if (btnId === 'bornYearBtn') {
+        var yp = pillarVal(0);
+        if (!yp) { panel.innerHTML = '<p class="year-hint">先择年柱，再择降生之年。</p>'; return; }
+        var yl = [];
+        for (var by = 1930; by <= new Date().getFullYear(); by++) if (BZ.liunianGz(by) === yp) yl.push(by);
+        if (!yl.length) { panel.innerHTML = '<p class="year-hint">1930 年以来未见与「' + yp + '」相合的公历年份。</p>'; return; }
+        panel.innerHTML = '<p class="year-hint">年柱 ' + yp + ' · 只列相合的公历年份</p><div class="year-list">' +
+          yl.map(function (y) { return '<button type="button" class="year-opt' + (y === curYear ? ' on' : '') + '" data-year="' + y + '">' + y + ' 年</button>'; }).join('') + '</div>';
+        return;
+      }
       var h = '<div class="year-quick">' +
         [[1970, '70后'], [1980, '80后'], [1990, '90后'], [2000, '00后']].map(function (d) {
           return '<button type="button" class="yq" data-jump="' + d[0] + '">' + d[1] + '</button>';
@@ -10926,6 +10939,16 @@ if(node)module.exports=office;else root.BZ_OFFICE=office;
     if (list.indexOf(prev) >= 0) sel.value = prev;
   }
 
+  function syncBornYear() {
+    var yp = pillarVal(0) || '';
+    if (PY.yp === yp) return;
+    PY.yp = yp;
+    PY.year = null;
+    var bb = $('#bornYearBtn');
+    if (bb) { bb.textContent = '请择生年'; bb.classList.remove('done'); bb.setAttribute('aria-expanded', 'false'); }
+    var bp = $('#bornYearPanel');
+    if (bp) bp.style.display = 'none';
+  }
   function initPillarPicker() {
     initYearPicker('bornYearBtn', 'bornYearPanel', function (y) { PY.year = y; });
     Array.prototype.forEach.call(document.querySelectorAll('.pp-gan'), function (sel) {
@@ -10949,6 +10972,7 @@ if(node)module.exports=office;else root.BZ_OFFICE=office;
         if (t.dataset.i === '0') refreshMonthSel();
         if (t.dataset.i === '2') refreshHourSel();
       }
+      if (t.dataset.i === '0') syncBornYear();
     });
   }
 
@@ -10971,6 +10995,7 @@ if(node)module.exports=office;else root.BZ_OFFICE=office;
     }
     var y = PY.year;
     if (!y) { toast('尚缺生年，请依公历择之。'); return null; }
+    if (BZ.liunianGz(y) !== vals[0]) { toast('生年与年柱不合：请依年柱重择公历年份。'); return null; }
     return { pillars: vals, sex: state.sex, year: y };
   }
 
@@ -11603,6 +11628,7 @@ if(node)module.exports=office;else root.BZ_OFFICE=office;
         <h2 id="career-heading">${esc(r.title)}</h2>
         ${r.alt.length?`<p>${r.alt.map(c=>`<span>${esc(sideLabel(c))}</span>`).join('')}</p>`:''}
       </div>
+      <p class="career-gloss"><b>吃皇粮</b>＝考编、体制内、国企　·　<b>打工</b>＝受雇上班，含大厂　·　<b>老板</b>＝自己经营</p>
       <dl class="career-lead">
         <dt>行业五行</dt><dd><strong>${esc(r.element)}</strong></dd>
         <dt>行业举例</dt><dd>${esc(exampleText(r))}</dd>

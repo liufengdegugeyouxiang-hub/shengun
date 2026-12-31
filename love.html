@@ -608,6 +608,7 @@ body:before{opacity:1}.night{position:fixed;inset:0;z-index:-1;pointer-events:no
 #result-body .cc-hide{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:13px;color:var(--muted);cursor:pointer}
 #result-body .cc-hide input{flex:none}
 .cc-cross{text-align:center;margin:16px 0 0;font-size:14px}
+.year-hint{margin:0 0 4px;font-size:13px;line-height:1.55;color:var(--muted)}
 </style>
 </head>
 <body class="love">
@@ -690,7 +691,7 @@ body:before{opacity:1}.night{position:fixed;inset:0;z-index:-1;pointer-events:no
             <label class="lab" for="bornYearBtn">降生之年（公历）</label>
           <button type="button" class="year-btn" id="bornYearBtn" aria-controls="bornYearPanel" aria-expanded="false">请择生年</button>
           <div class="year-panel" id="bornYearPanel" style="display:none"></div>
-            <p class="hint">据此核定生辰，推算起运之期。</p>
+            <p class="hint">只列与年柱相合的公历年份，据此核定生辰与起运。</p>
         </div>
       </div>
 
@@ -10569,6 +10570,16 @@ window.SHENGUN_ALIPAY="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QC8RX
 
     function render() {
       curYear = btnId === 'yearBtn' ? DP.y : PY.year;
+      if (btnId === 'bornYearBtn') {
+        var yp = pillarVal(0);
+        if (!yp) { panel.innerHTML = '<p class="year-hint">先择年柱，再择降生之年。</p>'; return; }
+        var yl = [];
+        for (var by = 1930; by <= new Date().getFullYear(); by++) if (BZ.liunianGz(by) === yp) yl.push(by);
+        if (!yl.length) { panel.innerHTML = '<p class="year-hint">1930 年以来未见与「' + yp + '」相合的公历年份。</p>'; return; }
+        panel.innerHTML = '<p class="year-hint">年柱 ' + yp + ' · 只列相合的公历年份</p><div class="year-list">' +
+          yl.map(function (y) { return '<button type="button" class="year-opt' + (y === curYear ? ' on' : '') + '" data-year="' + y + '">' + y + ' 年</button>'; }).join('') + '</div>';
+        return;
+      }
       var h = '<div class="year-quick">' +
         [[1970, '70后'], [1980, '80后'], [1990, '90后'], [2000, '00后']].map(function (d) {
           return '<button type="button" class="yq" data-jump="' + d[0] + '">' + d[1] + '</button>';
@@ -10896,6 +10907,16 @@ window.SHENGUN_ALIPAY="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QC8RX
     if (list.indexOf(prev) >= 0) sel.value = prev;
   }
 
+  function syncBornYear() {
+    var yp = pillarVal(0) || '';
+    if (PY.yp === yp) return;
+    PY.yp = yp;
+    PY.year = null;
+    var bb = $('#bornYearBtn');
+    if (bb) { bb.textContent = '请择生年'; bb.classList.remove('done'); bb.setAttribute('aria-expanded', 'false'); }
+    var bp = $('#bornYearPanel');
+    if (bp) bp.style.display = 'none';
+  }
   function initPillarPicker() {
     initYearPicker('bornYearBtn', 'bornYearPanel', function (y) { PY.year = y; });
     Array.prototype.forEach.call(document.querySelectorAll('.pp-gan'), function (sel) {
@@ -10919,6 +10940,7 @@ window.SHENGUN_ALIPAY="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QC8RX
         if (t.dataset.i === '0') refreshMonthSel();
         if (t.dataset.i === '2') refreshHourSel();
       }
+      if (t.dataset.i === '0') syncBornYear();
     });
   }
 
@@ -10941,6 +10963,7 @@ window.SHENGUN_ALIPAY="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QC8RX
     }
     var y = PY.year;
     if (!y) { toast('尚缺生年，请依公历择之。'); return null; }
+    if (BZ.liunianGz(y) !== vals[0]) { toast('生年与年柱不合：请依年柱重择公历年份。'); return null; }
     return { pillars: vals, sex: state.sex, year: y };
   }
 
