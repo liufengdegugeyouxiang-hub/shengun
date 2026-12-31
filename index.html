@@ -104,18 +104,21 @@ footer i{height:3px;width:3px;background:#c6a776;transform:rotate(45deg)}
 @media(max-width:860px){.home-more{width:calc(100% - 40px);font-size:12px;margin-bottom:4px}.home-more summary{font-size:12px}}
 @media(max-width:860px){[data-door="office"] .answer small{font-size:12px;letter-spacing:.015em;white-space:nowrap}}
 /* 点开入口：书帖微展，朱印落定。 */
-.door-opening{position:fixed;inset:0;z-index:120;display:grid;place-items:center;background:radial-gradient(circle at 50% 47%,#0a1b2aea 0,#040d17f4 58%,#02070ef7 100%);animation:door-veil .84s ease both}
-.opening-book{position:relative;width:clamp(158px,25vw,216px);aspect-ratio:3/4;perspective:900px;filter:drop-shadow(0 20px 28px #0008)}
+.door-opening{position:fixed;inset:0;z-index:120;display:grid;place-items:center;background:radial-gradient(circle at 50% 47%,#0a1b2aea 0,#040d17f4 58%,#02070ef7 100%);animation:door-veil 2s ease both}
+.opening-book{position:relative;width:clamp(158px,25vw,216px);aspect-ratio:3/4;perspective:900px;container-type:inline-size;filter:drop-shadow(0 20px 28px #0008)}
 .opening-sheet{position:absolute;inset:0;border:1px solid #c6a069;border-radius:2px;transform-origin:50% 55%;background:
 linear-gradient(to bottom,transparent 32.7%,#77563326 33%,transparent 33.3%,transparent 66.4%,#77563326 66.7%,transparent 67%),
 linear-gradient(90deg,transparent 0 8%,#785a3426 8% 8.35%,transparent 8.35% 24.9%,#785a3426 24.9% 25.25%,transparent 25.25% 41.6%,#785a3426 41.6% 41.95%,transparent 41.95% 58.3%,#785a3426 58.3% 58.65%,transparent 58.65% 75%,#785a3426 75% 75.35%,transparent 75.35% 91.6%,#785a3426 91.6% 91.95%,transparent 91.95%),
 linear-gradient(148deg,#f7ecd3,#ecd6ab 62%,#dfc594);
 box-shadow:inset 0 0 0 1px #fff4d466,inset 0 0 0 6px #e8cc9a1a,inset 0 0 30px #8a582e38;
-animation:sheet-unfold .54s cubic-bezier(.2,.78,.26,1) both}
+animation:sheet-unfold 1s cubic-bezier(.2,.78,.26,1) both}
 .opening-sheet:before{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(transparent,#6c4d2d55 10%,#6c4d2d55 90%,transparent);box-shadow:0 0 14px #7c5a3a33}
-.opening-seal{position:absolute;right:13%;bottom:12%;width:31%;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid #f4d6a5;outline:1px solid #8b271c;border-radius:3px;background:radial-gradient(circle at 35% 30%,#c5452d,#9e2c20 62%,#812218);color:#f8ddab;font:400 clamp(13px,1.55vw,18px)/1.06 var(--express);box-shadow:inset 0 0 0 2px #7e2118,0 2px 8px #4a170d66;transform-origin:52% 50%;animation:seal-lift .44s .29s cubic-bezier(.18,.8,.25,1) both}
+.opening-poem{position:absolute;top:10%;left:10%;right:10%;bottom:38%;display:flex;flex-direction:row-reverse;justify-content:center;gap:9%;pointer-events:none;opacity:0;animation:poem-in .52s .35s ease-out both}
+.opening-poem span{writing-mode:vertical-rl;color:#5c3d29;font:500 clamp(11px,7.4cqw,15px)/1.42 var(--serif);letter-spacing:.13em;white-space:nowrap;text-shadow:0 1px 0 #fff3d4}
+@keyframes poem-in{0%{opacity:0;transform:translateY(5px)}100%{opacity:1;transform:none}}
+.opening-seal{position:absolute;right:13%;bottom:12%;width:31%;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid #f4d6a5;outline:1px solid #8b271c;border-radius:3px;background:radial-gradient(circle at 35% 30%,#c5452d,#9e2c20 62%,#812218);color:#f8ddab;font:400 clamp(13px,1.55vw,18px)/1.06 var(--express);box-shadow:inset 0 0 0 2px #7e2118,0 2px 8px #4a170d66;transform-origin:52% 50%;animation:seal-lift .52s .95s cubic-bezier(.18,.8,.25,1) both}
 .opening-seal i{font-style:normal}
-@keyframes door-veil{0%{opacity:0}16%{opacity:1}78%{opacity:1}100%{opacity:0}}
+@keyframes door-veil{0%{opacity:0}8%{opacity:1}86%{opacity:1}100%{opacity:0}}
 @keyframes sheet-unfold{0%{opacity:0;transform:translateY(12px) rotateY(-28deg) rotateZ(-2deg) scaleX(.16)}26%{opacity:1}58%{transform:translateY(0) rotateY(8deg) rotateZ(.6deg) scaleX(.66)}80%{transform:rotateY(-2deg) scaleX(1.025)}100%{opacity:1;transform:none}}
 @keyframes seal-lift{0%{opacity:0;transform:scale(1.55) rotate(9deg)}45%{opacity:1;transform:scale(.92) rotate(-7deg)}68%{transform:scale(1.04) rotate(-4deg)}100%{opacity:1;transform:scale(1) rotate(-5deg)}}
 </style>
@@ -554,7 +557,12 @@ animation:sheet-unfold .54s cubic-bezier(.2,.78,.26,1) both}
     var veil = document.createElement('div');
     veil.className = 'door-opening';
     veil.setAttribute('aria-hidden', 'true');
-    veil.innerHTML = '<div class="opening-book"><div class="opening-sheet"></div><span class="opening-seal"><i>神</i><i>棍</i></span></div>';
+    var poems = {
+      love: ['在天愿作比翼鸟', '在地愿为连理枝'],
+      office: ['春风得意马蹄疾', '一日看尽长安花']
+    };
+    var lines = poems[door.getAttribute('data-door')] || poems.love;
+    veil.innerHTML = '<div class="opening-book"><div class="opening-sheet"><div class="opening-poem"><span>' + lines[0] + '</span><span>' + lines[1] + '</span></div></div><span class="opening-seal"><i>神</i><i>棍</i></span></div>';
     document.body.appendChild(veil);
 
     var left = false;
@@ -562,7 +570,7 @@ animation:sheet-unfold .54s cubic-bezier(.2,.78,.26,1) both}
       if (left) return;
       left = true;
       window.location.href = href;
-    }, 840);
+    }, 2000);
   }, false);
 
   window.addEventListener('pageshow', reset);
