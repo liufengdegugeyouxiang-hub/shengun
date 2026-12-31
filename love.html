@@ -10,7 +10,18 @@
   <meta property="og:description" content="按生辰或四柱查看结婚应期、重点年份与备选年份。不知道时辰也可对照。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://shengun.net/love.html">
+  <meta property="og:site_name" content="神棍">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://shengun.net/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="婚书几时至｜神棍">
+  <meta name="twitter:description" content="按生辰或四柱查看结婚应期、重点年份与备选年份。不知道时辰也可对照。">
+  <meta name="twitter:image" content="https://shengun.net/og.jpg">
   <link rel="canonical" href="https://shengun.net/love.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"婚书几时至","url":"https://shengun.net/love.html","description":"按生辰或四柱看结婚应期、重点年份与备选年份；浏览器本地排盘。","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":"zh-CN","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"生时无从考，如何起盘？","acceptedAnswer":{"@type":"Answer","text":"勾「时辰不详」，便依十二时辰逐一起盘，可对读各盘的配偶星与应期。"}},{"@type":"Question","name":"为什么给出好几个年份，不是某一年？","acceptedAnswer":{"@type":"Answer","text":"应期本是一组候选，同一八字的人不会都在同一年结婚；页面按匹配分给出重点年份 3 年、备选年份 3 年，越靠前依据越足。"}},{"@type":"Question","name":"我的出生信息会被保存吗？","acceptedAnswer":{"@type":"Answer","text":"排盘与分析全部在浏览器本地完成，平时不上传、不保存；只有主动提交反馈或评价时，才会把对应内容发到服务器。"}}]}]}</script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23a5342a'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23fff5ea' font-family='serif'%3E神%3C/text%3E%3C/svg%3E">
   <style>:root {
   --ink: #1f1b16;
@@ -609,6 +620,24 @@ body:before{opacity:1}.night{position:fixed;inset:0;z-index:-1;pointer-events:no
 #result-body .cc-hide input{flex:none}
 .cc-cross{text-align:center;margin:16px 0 0;font-size:14px}
 .year-hint{margin:0 0 4px;font-size:13px;line-height:1.55;color:var(--muted)}
+.sheet-meta{width:fit-content;max-width:100%;margin:0 auto 10px;padding:4px 13px;border:1px solid var(--line);border-radius:999px;background:var(--tint);color:var(--ink-2);font:13px/1.6 var(--serif);letter-spacing:.03em;text-align:center;overflow-wrap:anywhere}
+.sheet-meta.is-demo{border-color:var(--gold);color:var(--gold)}
+.guide{width:min(100%,640px);margin:16px auto 0;padding:0 clamp(12px,4vw,20px);color:var(--ink-2);font:14px/1.8 var(--body)}
+.guide h2{font:600 18px/1.5 var(--serif);color:var(--gold);margin:0 0 8px;letter-spacing:.04em}
+.guide p{margin:6px 0}
+.reviews{padding-top:8px;padding-bottom:8px}
+.rv-stats{margin:0 0 12px;font:13px/1.6 var(--body);color:var(--muted)}
+.quick-review{margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:var(--well)}
+.qr-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:4px}
+.qr-head b{font:600 16px/1.5 var(--serif);color:var(--ink);letter-spacing:.03em}
+.qr-head span{font:12px var(--body);color:var(--muted)}
+.qr-stars{display:flex;gap:2px;margin:0 0 6px}
+.qr-stars button{appearance:none;border:0;background:none;padding:2px 3px;font-size:21px;line-height:1;color:#6a6557;cursor:pointer}
+.qr-stars button.on{color:var(--gold)}
+.qr-row{display:flex;gap:8px;align-items:stretch}
+.qr-row input{flex:1;min-width:0;height:42px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);font:15px var(--body)}
+.qr-row .btn{flex:none;white-space:nowrap}
+.rv-empty{margin:4px 0 0}
 </style>
 </head>
 <body class="love">
@@ -721,6 +750,11 @@ body:before{opacity:1}.night{position:fixed;inset:0;z-index:-1;pointer-events:no
     <div id="hour-body"></div>
   </section>
     </main>
+  <section class="guide" aria-label="说明">
+    <h2>结婚应期怎么算？</h2>
+<p>「婚书几时至」依生辰或四柱排出四柱八字，以盲派命理定阴阳、取配偶星、辨特殊格局，再筛出 20–35 岁窗口内更值得留意的流年，分为「重点年份」与「备选年份」。给出的是一组候选年，不是哪一年注定。</p>
+<p>不确定时辰？可用「十二时辰对照」一次看十二个时辰的不同结果；也可录四柱、择与年柱相合的公历年。全部在浏览器本地排盘，生辰不上传、不保存。传统命理文化推演，仅供参考。</p>
+  </section>
   <section class="faq">
     <h3>问答释疑</h3>
           <details><summary>生时无从考，如何起盘？</summary><p>勾「时辰不详」，便依十二时辰逐一起盘，可对读各盘的配偶星与应期。若所见有异，宜先查证生时。</p></details>
@@ -730,11 +764,23 @@ body:before{opacity:1}.night{position:fixed;inset:0;z-index:-1;pointer-events:no
     <details><summary>测完之后，怎么帮神棍变得更准？</summary><p>结果页点「我已结婚 · 回来验证」，填一下实际结婚年份，再补几个选填信息就行。你的真实年份会用来校正算法；默认不公开，勾选「同意匿名展示」才可能作为匿名案例出现。</p></details>
       <details><summary>起盘可要付费？</summary><p>起盘、阅卷，皆不取分文。</p></details>
     </section>
-  <section class="reviews" id="reviewsSec" style="display:none">
+  <section class="reviews" id="reviewsSec">
     <h3>大家怎么说</h3>
+    <p class="rv-stats" id="rvStats" aria-live="polite">正在读取评价…</p>
+    <div class="quick-review" id="quickReview">
+      <div class="qr-head"><b>一句话，10 秒</b><span>匿名 · 不显示名字</span></div>
+      <div class="qr-stars" id="qrStars" role="group" aria-label="评分">
+        <button type="button" data-star="1" aria-label="1 星">★</button><button type="button" data-star="2" aria-label="2 星">★</button><button type="button" data-star="3" aria-label="3 星">★</button><button type="button" data-star="4" aria-label="4 星">★</button><button type="button" data-star="5" aria-label="5 星">★</button>
+      </div>
+      <div class="qr-row">
+        <input id="qrMsg" type="text" maxlength="120" placeholder="这个页面准吗？说一句…" autocomplete="off" aria-label="一句评价">
+        <button class="btn small" id="qrSend" type="button">匿名评价</button>
+      </div>
+      <p class="hint">一行字就够；评价会匿名公开，婚年验证不会公开。</p>
+    </div>
     <div id="reviewsList"></div>
   </section>
-    <footer>传统命理文化推演 · 仅供参考</footer>
+    <footer>传统命理文化推演 · 仅供参考 · <a href="about.html">关于神棍</a></footer>
   <!-- 离屏：结果分享图 -->
   <div id="shareCard" style="position:fixed;left:-10000px;top:0;width:720px;background:#f5efe3;"></div>
   <div id="fbModal" class="modal" style="display:none">
@@ -846,6 +892,58 @@ body:before{opacity:1}.night{position:fixed;inset:0;z-index:-1;pointer-events:no
   if(document.fonts)document.fonts.ready.then(resize);
   if(window.ResizeObserver)new ResizeObserver(resize).observe(dial);
   window.addEventListener('pageshow',resize);
+})();
+
+</script>
+<script>
+/* 神棍问事 · 轻量事件统计（走 shengun-api /api/event）：只发事件名、页面、UTM 与少量属性，不存 IP/UA。 */
+(function () {
+  'use strict';
+  var ENDPOINT = window.SHENGUN_ANALYTICS_ENDPOINT || 'https://api.shengun.net';
+  var LIVE = /(^|\.)shengun\.net$/.test(location.hostname) && location.protocol === 'https:';
+  var SEND = LIVE || !!window.SHENGUN_ANALYTICS_ENDPOINT;
+  var UTM_KEY = 'sg_utm';
+  var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  function readStored() {
+    try { var raw = sessionStorage.getItem(UTM_KEY); return raw ? JSON.parse(raw) : {}; } catch (e) { return {}; }
+  }
+  (function capture() {
+    try {
+      var q = new URLSearchParams(location.search), got = {}, n = 0;
+      for (var i = 0; i < UTM_KEYS.length; i++) { var v = q.get(UTM_KEYS[i]); if (v) { got[UTM_KEYS[i]] = v; n++; } }
+      if (n) sessionStorage.setItem(UTM_KEY, JSON.stringify(got));
+    } catch (e) {}
+  })();
+  function pageName() { return location.pathname.replace(/^\//, '') || 'index.html'; }
+  function track(name, props) {
+    try {
+      var utm = readStored(), p = {}, k;
+      for (k in utm) if (Object.prototype.hasOwnProperty.call(utm, k)) p[k] = utm[k];
+      if (props) for (k in props) if (Object.prototype.hasOwnProperty.call(props, k)) p[k] = props[k];
+      var body = { name: name, page: pageName(), content: utm.utm_content || 'direct', props: p };
+      if (!SEND) { (window.__sgEvents = window.__sgEvents || []).push(body); return; }
+      var data = JSON.stringify(body);
+      if (typeof fetch === 'function') {
+        fetch(ENDPOINT + '/api/event', { method: 'POST', headers: { 'content-type': 'application/json' }, body: data, keepalive: true }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+  window.sgTrack = track;
+  var ref = '';
+  try { ref = document.referrer ? (document.referrer.split('/')[2] || '') : ''; } catch (e) {}
+  track('page_view', { ref: ref });
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var el = t && t.closest ? t.closest('a,button') : null;
+    if (!el) return;
+    if (el.tagName === 'A' && /xhslink\.com|xiaohongshu\.com/.test(el.href || '')) { track('click_xhs', { page: pageName() }); return; }
+    var fb = el.closest('[data-fb]');
+    if (fb) { track('click_consult', { type: 'feedback', kind: fb.getAttribute('data-fb') || '' }); return; }
+    if (el.tagName === 'A' && el.getAttribute('href') === '#cc-consult') { track('click_consult', { type: 'consult' }); return; }
+    if (el.id === 'qrSend' || el.id === 'fbSend') { track('click_consult', { type: 'review' }); return; }
+    var door = el.closest('[data-door]');
+    if (door) { track('entry_click', { target: door.getAttribute('data-door') || '' }); return; }
+  }, true);
 })();
 
 </script>
@@ -10502,7 +10600,7 @@ window.SHENGUN_ALIPAY="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QC8RX
 (function(){
   'use strict';
   var $ = function (s) { return document.querySelector(s); };
-  var state = { calendar: 'solar', sex: '女', mode: 'date', chart: null, res: null, hourCharts: null, proDy: null, proLn: null, hideBirth: true };
+  var state = { calendar: 'solar', sex: '女', mode: 'date', chart: null, res: null, hourCharts: null, proDy: null, proLn: null, hideBirth: true, qrStar: 5 };
 
   var HOUR_INFO = [
     { z: '子', label: '子时 23:00–00:59', hh: 0, mm: 30 },
@@ -10728,6 +10826,16 @@ window.SHENGUN_ALIPAY="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QC8RX
     $('#btn-paipan').addEventListener('click', onPaipan);
     $('#btn-restart').addEventListener('click', function () { show('step1'); });
     $('#btn-copy').addEventListener('click', copyResult);
+    var qrStars = $('#qrStars');
+    if (qrStars) {
+      qrStars.addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-star]'); if (!b) return;
+        state.qrStar = +b.dataset.star; paintQrStars();
+      });
+      paintQrStars();
+    }
+    if ($('#qrSend')) $('#qrSend').addEventListener('click', sendQuickReview);
+    if ($('#qrMsg')) $('#qrMsg').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); sendQuickReview(); } });
     document.addEventListener('change', function (e) {
       if (e.target && e.target.id === 'hideBirth') state.hideBirth = !!e.target.checked;
     });
@@ -10769,7 +10877,7 @@ window.SHENGUN_ALIPAY="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QC8RX
         rerenderPro();
       }
     });
-    if (location.protocol !== 'file:') loadReviews();
+    loadReviews();
   }
 
   /* 重渲染结果页（保持「查看完整排盘」展开 & 停在专业细盘） */
@@ -10786,17 +10894,18 @@ window.SHENGUN_ALIPAY="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QC8RX
     document.querySelector('#segMode button[data-mode="date"]').click();
     $('#segCal').querySelector('button[data-cal="solar"]').click();
     $('#segSex').querySelector('button[data-sex="女"]').click();
-    DP.y = 1987;
-    $('#yearBtn').textContent = '1987 年';
+    DP.y = 2000;
+    $('#yearBtn').textContent = '2000 年';
     $('#yearBtn').classList.add('done');
-    $('#in-month').value = 1;
-    $('#in-day').value = 7;
+    $('#in-month').value = 2;
+    $('#in-day').value = 6;
     $('#in-hh').value = 8;
-    $('#in-mm').value = 0;
+    $('#in-mm').value = 30;
     $('#in-nohour').checked = false;
     $('#in-leap').checked = false;
     $('#in-truesolar').checked = false; $('#trueRow').style.display='none';
     hourLabel();
+    state.wantDemo = true;
     onPaipan();
   }
 
@@ -10852,6 +10961,12 @@ window.SHENGUN_ALIPAY="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QC8RX
     var zs = '子丑寅卯辰巳午未申酉戌亥', out = [];
     for (var i = 0; i < 12; i++) out.push(BZ.GAN[(start + i) % 10] + zs[i]);
     return out;
+  }
+
+  /* 结果页顶部盘面标识：示例盘写明生日性别；实际测算显示本次输入，便于核对。 */
+  function sheetMetaHtml(ch, isDemo) {
+    if (!ch) return '';
+    return '<p class="sheet-meta' + (isDemo ? ' is-demo' : '') + '">' + (isDemo ? '示例盘 · ' : '本次盘：') + esc(ch.solarText || '') + ' · ' + esc(ch.sex) + '</p>';
   }
 
   function pillarVal(i) {
@@ -10970,6 +11085,9 @@ window.SHENGUN_ALIPAY="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QC8RX
   /* ---------- 排盘 ---------- */
   function onPaipan() {
     closeYears();
+    state.isDemo = !!state.wantDemo;
+    state.wantDemo = false;
+    if (window.sgTrack) window.sgTrack('paipan_start', { demo: !!state.isDemo });
     var pb = $('#btn-paipan');
     if (!pb || pb.disabled) return;
     var label = pb.textContent;
@@ -11354,6 +11472,7 @@ window.SHENGUN_ALIPAY="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QC8RX
       var res = analyse(state.chart);
       renderResult(res);
       show('step3');
+      if (window.sgTrack) window.sgTrack('paipan_complete', { demo: !!state.isDemo });
     } catch (e) {
       toast('分析失败：' + e.message);
       console.error(e);
@@ -11384,20 +11503,56 @@ window.SHENGUN_ALIPAY="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QC8RX
     var box = $('#reviewsList'); if (!box) return;
     var hint = box.querySelector('.hint'); if (hint) box.innerHTML = '';
     box.insertAdjacentHTML('afterbegin', rvHtml(rv));
-    var sec = $('#reviewsSec'); if (sec) sec.style.display = 'block';
+    loadStats();
   }
-
+  function paintQrStars() {
+    Array.prototype.forEach.call(document.querySelectorAll('#qrStars button'), function (b) {
+      b.classList.toggle('on', +b.dataset.star <= (state.qrStar || 5));
+    });
+  }
+  function sendQuickReview() {
+    var inp = $('#qrMsg'); if (!inp) return;
+    var msg = inp.value.trim();
+    if (!msg) { toast('写一句就行，哪怕只有几个字。'); inp.focus(); return; }
+    if (msg.length > 120) { toast('一句话请控制在 120 字内。'); return; }
+    var btn = $('#qrSend'); if (btn && btn.disabled) return;
+    if (btn) { btn.disabled = true; btn.textContent = '发送中…'; }
+    var payload = { star: state.qrStar || 5, msg: msg };
+    fetch(API_BASE + '/api/review', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j && j.ok, j: j }; }); })
+      .then(function (x) {
+        if (!x.ok) throw new Error((x.j && x.j.error) || 'fail');
+        toast('谢谢你的评价！');
+        inp.value = '';
+        prependReview({ star: payload.star, msg: payload.msg, ts: new Date().toISOString() });
+      })
+      .catch(function (e) {
+        var m = (e && e.message) ? e.message : '';
+        toast('提交失败：' + (/Failed to fetch|NetworkError|fetch/i.test(m) ? '连不上评价服务，请通过 shengun.net 打开再试' : m));
+      })
+      .then(function () { if (btn) { btn.disabled = false; btn.textContent = '匿名评价'; } });
+  }
+  function loadStats() {
+    var st = $('#rvStats'); if (!st) return;
+    fetch(API_BASE + '/api/stats', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.ok) throw new Error('stats');
+        st.textContent = '已收到 ' + (j.reviews | 0) + ' 条匿名评价 / ' + (j.validations | 0) + ' 条真实婚年验证';
+      })
+      .catch(function () { if (!st.textContent || st.textContent === '正在读取评价…') st.textContent = '暂时连不上评价服务，晚点刷新再看。'; });
+  }
   function loadReviews() {
     var box = $('#reviewsList'); if (!box) return;
+    loadStats();
     fetch(API_BASE + '/api/reviews', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         var list = (j && j.reviews) || [];
-        if (!list.length) { box.innerHTML = ''; $('#reviewsSec').style.display = 'none'; return; }
+        if (!list.length) { box.innerHTML = '<p class="hint rv-empty">还没有人留评，来做第一个。</p>'; return; }
         box.innerHTML = list.map(rvHtml).join('');
-        $('#reviewsSec').style.display = 'block';
       })
-      .catch(function () { box.innerHTML = ''; $('#reviewsSec').style.display = 'none'; });
+      .catch(function () { if (!box.querySelector('.rv')) box.innerHTML = '<p class="hint rv-empty">评价暂时加载不出来，晚点再刷新看看。</p>'; });
   }
 
   function closeShareModal() {
@@ -11453,6 +11608,7 @@ window.SHENGUN_ALIPAY="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QC8RX
       if (!window.html2canvas) { toast('图片组件未加载，请刷新页面再试'); return; }
       window.html2canvas(card, { scale: 2, backgroundColor: '#ffffff', logging: false }).then(function (canvas) {
         showImageModal(canvas.toDataURL('image/png'), filename);
+        if (window.sgTrack && /^神棍-(结婚应期|俸禄何处领)/.test(filename)) window.sgTrack('save_share', { kind: /^神棍-结婚/.test(filename) ? 'love' : 'office', hidden: state.hideBirth !== false });
       }).catch(function (e) {
         toast('生成图片失败：' + (e && e.message ? e.message : e));
         console.error(e);
@@ -11993,6 +12149,12 @@ window.SHENGUN_ALIPAY="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QC8RX
 // 婚期结果页的界面增强（白话总结、分享图隐藏生辰、发帖文案、跨工具入口）。
 // 不改 love.js 的排盘 / 定星 / 筛年逻辑；仅包装渲染与分享输出。
 function loveUiAfterRender() {
+  var rb = document.querySelector('#result-body');
+  if (rb && !rb.querySelector('.sheet-meta')) rb.insertAdjacentHTML('afterbegin', sheetMetaHtml(state.chart, state.isDemo));
+  if (state.isDemo) {
+    var ck = document.querySelector('#result-body .card.cc .cc-k');
+    if (ck) ck.textContent = ck.textContent.replace('你的结婚应期', '示例盘 · 结婚应期');
+  }
   var v = state.view || {};
   var first = (v.first || []).map(function (r) { return r.year; });
   var cc = document.querySelector('#result-body .card.cc');
@@ -12047,6 +12209,7 @@ function xhsCopy() {
   var fy = v.first.map(function (r) { return r.year; }).join('、');
   var sy = v.second.map(function (r) { return r.year; }).join('、');
   copyText('婚书几时至 · 我的结婚应期：重点 ' + fy + (sy ? '；备选 ' + sy : '') + '。\n应期是一组候选，不是哪一年注定。传统命理推演，仅供参考。\n—— 神棍 · shengun.net');
+  if (window.sgTrack) window.sgTrack('copy_post', { topic: 'love' });
 }
 
   initForm(); bindTopic();
